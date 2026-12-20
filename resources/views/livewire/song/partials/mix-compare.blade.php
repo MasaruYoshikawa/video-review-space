@@ -11,6 +11,7 @@
 
     <div
         wire:key="mix-compare-{{ $demos->pluck('id')->implode('-') }}"
+        wire:ignore
         x-data="{
             tracks: @js($compareTracks),
             trackA: '{{ $compareTracks[0]['id'] }}',
@@ -28,34 +29,74 @@
             posterFor(id) {
                 return this.trackFor(id)?.poster || '';
             },
+            updatePlayingState() {
+                const a = this.$refs.playerA;
+                const b = this.$refs.playerB;
+                this.bothPlaying = Boolean(a && b && !a.paused && !b.paused);
+            },
+            seekAndPlay(el, targetTime, allowMuteFallback = false) {
+                if (!el) return;
+
+                if (!allowMuteFallback && el.muted) {
+                    el.muted = false;
+                }
+
+                const applySeek = () => {
+                    if (targetTime !== null && !Number.isNaN(targetTime)) {
+                        try {
+                            el.currentTime = targetTime;
+                        } catch (_) {}
+                    }
+                };
+
+                if (el.readyState >= 1) {
+                    applySeek();
+                } else {
+                    el.addEventListener('loadedmetadata', applySeek, { once: true });
+                    el.load();
+                }
+
+                const playPromise = el.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(() => {
+                        if (allowMuteFallback && !el.muted) {
+                            el.muted = true;
+                            el.play().catch(() => {});
+                        }
+                    });
+                }
+            },
             togglePlayBoth() {
                 const a = this.$refs.playerA;
                 const b = this.$refs.playerB;
                 if (!a || !b) return;
 
-                if (!a.paused || !b.paused) {
+                if (!a.paused && !b.paused) {
                     a.pause();
                     b.pause();
                     this.bothPlaying = false;
                     return;
                 }
 
-                if (this.syncPosition) {
-                    const targetTime = a.currentTime || 0;
-                    if (!Number.isNaN(targetTime)) {
-                        b.currentTime = targetTime;
-                    }
-                }
+                const targetTime = this.syncPosition ? (a.currentTime || 0) : null;
 
-                a.play().catch(() => {});
-                b.play().catch(() => {});
+                this.seekAndPlay(a, null, false);
+                this.seekAndPlay(b, targetTime, true);
                 this.bothPlaying = true;
             },
             syncBToA() {
                 const a = this.$refs.playerA;
                 const b = this.$refs.playerB;
                 if (!a || !b) return;
-                b.currentTime = a.currentTime || 0;
+                const targetTime = a.currentTime || 0;
+                if (b.readyState >= 1) {
+                    b.currentTime = targetTime;
+                } else {
+                    b.addEventListener('loadedmetadata', () => {
+                        b.currentTime = targetTime;
+                    }, { once: true });
+                    b.load();
+                }
             },
             switchAB() {
                 const a = this.$refs.playerA;
@@ -76,24 +117,11 @@
                     next = 'B';
                 }
 
-                const time = from.currentTime || 0;
+                const time = this.syncPosition ? (from.currentTime || 0) : null;
                 from.pause();
                 this.active = next;
                 this.bothPlaying = false;
-
-                const startTarget = () => {
-                    if (this.syncPosition && !Number.isNaN(time)) {
-                        to.currentTime = time;
-                    }
-                    to.play().catch(() => {});
-                };
-
-                if (to.readyState >= 1) {
-                    startTarget();
-                } else {
-                    to.addEventListener('loadedmetadata', startTarget, { once: true });
-                    to.load();
-                }
+                this.seekAndPlay(to, time, false);
             }
         }"
         class="mt-6 rounded-lg border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-700 dark:bg-zinc-900"
@@ -126,16 +154,15 @@
                     <span>{{ __('song.sync_position') }}</span>
                 </label>
 
-                <template x-if="viewMode === 'side-by-side'">
-                    <div class="flex items-center gap-2">
-                        <flux:button type="button" variant="outline" size="sm" x-on:click="syncBToA()">
-                            {{ __('song.sync_b_to_a') }}
-                        </flux:button>
-                        <flux:button type="button" variant="primary" size="sm" x-on:click="togglePlayBoth()">
-                            <span x-text="bothPlaying ? '{{ __('song.pause_both') }}' : '{{ __('song.play_both') }}'"></span>
-                        </flux:button>
-                    </div>
-                </template>
+                <div x-show="viewMode === 'side-by-side'" class="flex items-center gap-2">
+                    <flux:button type="button" variant="outline" size="sm" x-on:click="syncBToA()">
+                        {{ __('song.sync_b_to_a') }}
+                    </flux:button>
+                    <flux:button type="button" variant="primary" size="sm" x-on:click="togglePlayBoth()">
+                        <span x-show="!bothPlaying">{{ __('song.play_both') }}</span>
+                        <span x-show="bothPlaying" x-cloak>{{ __('song.pause_both') }}</span>
+                    </flux:button>
+                </div>
 
                 <flux:button type="button" variant="primary" size="sm" x-on:click="switchAB()">
                     {{ __('song.switch_ab') }}
@@ -153,7 +180,7 @@
                     <span class="text-xs font-bold uppercase text-blue-700 dark:text-blue-400">{{ __('song.track_a') }}</span>
                     <select
                         x-model="trackA"
-                        x-on:change="$refs.playerA.pause(); $nextTick(() => $refs.playerA.load())"
+                        x-on:change="$refs.playerA.pause(); $nextTick(() => $refs.playerA.load()); updatePlayingState()"
                         class="rounded border border-zinc-300 bg-white px-2 py-1 text-xs text-zinc-900 dark:border-zinc-600 dark:bg-zinc-700 dark:text-white"
                     >
                         <template x-for="t in tracks" :key="'a-' + t.id">
@@ -167,9 +194,12 @@
                     playsinline
                     preload="metadata"
                     class="w-full aspect-video rounded bg-black"
+                    src="{{ $compareTracks[0]['url'] }}"
                     :src="urlFor(trackA)"
                     :poster="posterFor(trackA)"
-                    x-on:play="active = 'A'; if (viewMode === 'toggle') { $refs.playerB.pause(); }"
+                    x-on:play="active = 'A'; if (viewMode === 'toggle') { $refs.playerB.pause(); } updatePlayingState()"
+                    x-on:pause="updatePlayingState()"
+                    x-on:ended="updatePlayingState()"
                 ></video>
             </div>
 
@@ -182,7 +212,7 @@
                     <span class="text-xs font-bold uppercase text-indigo-700 dark:text-indigo-400">{{ __('song.track_b') }}</span>
                     <select
                         x-model="trackB"
-                        x-on:change="$refs.playerB.pause(); $nextTick(() => $refs.playerB.load())"
+                        x-on:change="$refs.playerB.pause(); $nextTick(() => $refs.playerB.load()); updatePlayingState()"
                         class="rounded border border-zinc-300 bg-white px-2 py-1 text-xs text-zinc-900 dark:border-zinc-600 dark:bg-zinc-700 dark:text-white"
                     >
                         <template x-for="t in tracks" :key="'b-' + t.id">
@@ -196,9 +226,12 @@
                     playsinline
                     preload="metadata"
                     class="w-full aspect-video rounded bg-black"
+                    src="{{ $compareTracks[1]['url'] }}"
                     :src="urlFor(trackB)"
                     :poster="posterFor(trackB)"
-                    x-on:play="active = 'B'; if (viewMode === 'toggle') { $refs.playerA.pause(); }"
+                    x-on:play="active = 'B'; if (viewMode === 'toggle') { $refs.playerA.pause(); } updatePlayingState()"
+                    x-on:pause="updatePlayingState()"
+                    x-on:ended="updatePlayingState()"
                 ></video>
             </div>
         </div>

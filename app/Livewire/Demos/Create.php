@@ -44,7 +44,7 @@ class Create extends Component
         if (is_null($demo_file)) {
             session()->flash('message', 'ファイルが正しく添付されていません。添付後、「アップロードしています・・」のメッセージが消えてから追加ボタンを押してください。');
 
-            return redirect('/songs/update/' . $this->songid);
+            return redirect()->route('songs.edit', ['song' => $this->songid]);
         }
 
         $size = (int) ($demo_file->getSize() ?: 0);
@@ -54,7 +54,7 @@ class Create extends Component
         if ($error !== null) {
             session()->flash('message', $error);
 
-            return redirect('/songs/update/' . $this->songid);
+            return redirect()->route('songs.edit', ['song' => $this->songid]);
         }
 
         $this->form->validate();
@@ -82,7 +82,7 @@ class Create extends Component
             throw $th;
         }
 
-        return redirect('/songs/update/' . $this->songid);
+        return redirect()->route('songs.edit', ['song' => $this->songid]);
     }
 
     public function render()

@@ -49,6 +49,13 @@
                     this.iso = `${yyyy}-${mm}-${dd}`;
                     this.display = `${yyyy}/${mm}/${dd}`;
                 }
+            },
+            openPicker(el) {
+                try {
+                    if (el && typeof el.showPicker === 'function') {
+                        el.showPicker();
+                    }
+                } catch (_) {}
             }
         }"
         x-on:set-locale-date.window="if ($event.detail?.id === '{{ $id }}') setFromIso($event.detail.value)"
@@ -82,7 +89,7 @@
             x-model="iso"
             x-on:input="syncDisplay($el.value)"
             x-on:change="iso = $el.value; syncDisplay($el.value)"
-            x-on:click="try { $el.showPicker && $el.showPicker(); } catch (e) {}"
+            x-on:click="openPicker($el)"
             aria-label="{{ $label ?? $name }}"
             title="{{ $label ?? $name }}"
             class="absolute end-0 top-0 z-10 h-full w-9 cursor-pointer opacity-0 [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer"

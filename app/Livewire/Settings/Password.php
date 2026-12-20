@@ -17,10 +17,22 @@ class Password extends Component
     public string $password_confirmation = '';
 
     /**
+     * Redirect passwordless (e.g. Google OAuth) users away from password settings.
+     */
+    public function mount(): void
+    {
+        if (! filled(Auth::user()?->password)) {
+            $this->redirect(route('settings.profile', absolute: false), navigate: true);
+        }
+    }
+
+    /**
      * Update the password for the currently authenticated user.
      */
     public function updatePassword(): void
     {
+        abort_unless(filled(Auth::user()?->password), 403);
+
         try {
             $validated = $this->validate([
                 'current_password' => ['required', 'string', 'current_password'],

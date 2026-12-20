@@ -20,16 +20,9 @@
                     <div class="flow-root">
                         {{-- <div class="mt-8 overflow-x-auto"> --}}
                             <div class="max-w-xl py-4 align-middle">
-                                @if(! empty($usesDirectCloudUpload))
-                                    <form role="form">
-                                        @include('livewire.demo.form')
-                                    </form>
-                                @else
-                                    <form method="POST" wire:submit="save" role="form" enctype="multipart/form-data">
-                                        @csrf
-                                        @include('livewire.demo.form')
-                                    </form>
-                                @endif
+                                <form role="form">
+                                    @include('livewire.demo.form')
+                                </form>
                             </div>
                         {{-- </div> --}}
                     </div>

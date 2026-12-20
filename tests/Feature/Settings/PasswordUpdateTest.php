@@ -40,3 +40,19 @@ test('correct password must be provided to update password', function () {
 
     $response->assertHasErrors(['current_password']);
 });
+
+test('passwordless google user is redirected away from password settings', function () {
+    $googleUser = User::factory()->create([
+        'password' => null,
+        'google_id' => 'google-oauth-only',
+        'tnsConsented' => true,
+    ]);
+
+    $this->actingAs($googleUser)
+        ->get('/settings/password')
+        ->assertRedirect(route('settings.profile', absolute: false));
+
+    Livewire::actingAs($googleUser)
+        ->test(Password::class)
+        ->assertRedirect(route('settings.profile', absolute: false));
+});

@@ -231,7 +231,7 @@
 
     @if (! empty($maxDemosReached))
         <div class="p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400" role="alert">
-            <span class="font-medium">現在のプランではデモは最大{{ Auth::user()->maxDemos }}個までしか保存できません。それ以上保存する場合は、通常プランに切り替えてください。</span>
+            <span class="font-medium">保存できるカットは最大{{ Auth::user()->maxDemos }}本までです。不要なカットを削除してからアップロードしてください。</span>
         </div>
     @endif
 

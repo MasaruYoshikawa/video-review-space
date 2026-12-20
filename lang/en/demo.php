@@ -19,9 +19,16 @@ return [
 
     //form
     'file' => 'Video File',
+    'choose_file' => 'Choose file',
+    'no_file_chosen' => 'No file chosen',
     'uploading' => 'Uploading...',
     'add' => 'Upload Cut',
+    'save' => 'Save',
+    'updated' => 'Cut details updated.',
     'supported_formats' => 'Supported: MP4, MOV, WebM, MKV, M4V (and MP3/WAV audio)',
+    'max_file_size' => 'Max :size',
+    'file_too_large_error' => 'File exceeds the maximum upload size of :size.',
+    'empty_file_error' => 'Selected file is 0 bytes. Please check the file.',
     'select_file_error' => 'Please select a file before uploading.',
     'enter_name_error' => 'Please enter a cut name.',
 

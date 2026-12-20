@@ -115,6 +115,31 @@
                             @endif
                         </div>
 
+                        @if(! empty($allowCutEdit))
+                            <form wire:submit="updateCut" class="rounded-lg border border-zinc-200 bg-white p-4 shadow-xs dark:border-zinc-700 dark:bg-zinc-800/60">
+                                <div class="grid gap-3 sm:grid-cols-12 sm:items-end">
+                                    <div class="sm:col-span-5">
+                                        <flux:input wire:model="form.demo_name" :label="__('demo.demoname')" type="text" required />
+                                    </div>
+                                    <div class="sm:col-span-5">
+                                        <flux:input wire:model="form.description" :label="__('demo.description')" type="text" />
+                                    </div>
+                                    <div class="sm:col-span-2">
+                                        <flux:button variant="primary" type="submit" class="w-full">{{ __('demo.save') }}</flux:button>
+                                    </div>
+                                </div>
+                                @error('form.demo_name')
+                                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                                @error('form.description')
+                                    <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                                @if(session('cut_updated'))
+                                    <p class="mt-2 text-sm font-medium text-emerald-600 dark:text-emerald-400">{{ session('cut_updated') }}</p>
+                                @endif
+                            </form>
+                        @endif
+
                         <div wire:ignore class="rounded-lg border border-zinc-200 bg-zinc-50 p-3 dark:border-zinc-700 dark:bg-zinc-900">
                             @if($isAudio)
                                 <audio

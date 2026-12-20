@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\DemoRequest;
 use App\Models\Demo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use App\Http\Requests\DemoRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Storage;
@@ -13,13 +13,13 @@ use Illuminate\View\View;
 
 class DemoController extends Controller
 {
+    private const OPEN_RANGE_CHUNK_BYTES = 2097152; // 2 MB per open-ended Range response for IIS/FastCGI compatibility
+
     /**
      * Display a listing of the resource.
      */
     public function index(Request $request): View
     {
-
-        // $demos = Demo::paginate();
         $demos = Demo::with('song')->paginate();
 
         return view('demo.index', compact('demos'))
@@ -87,11 +87,13 @@ class DemoController extends Controller
     }
 
     /**
-     * Stream a private cut media file (or browser-safe preview) with Range support,
+     * Stream a private cut media file (or browser-safe preview) with bounded Range support,
      * or redirect to a short-lived signed URL when stored on R2/S3.
      */
     public function play(Request $request, Demo $demo)
     {
+        $this->disableDebugbar();
+
         $userId = Auth::id();
         $canPlay = $demo->user_id === $userId || ($demo->song && $demo->song->isAccessibleBy($userId));
 
@@ -112,10 +114,60 @@ class DemoController extends Controller
         }
 
         $fullPath = Storage::disk($diskName)->path($path);
+        $fileSize = filesize($fullPath);
+        abort_if($fileSize === false, 404);
 
-        return response()->file($fullPath, [
+        $rangeHeader = $request->headers->get('Range');
+        if ($fileSize > 0 && $rangeHeader && preg_match('/^bytes=(\d*)-(\d*)$/i', trim($rangeHeader), $matches)) {
+            $rawStart = $matches[1];
+            $rawEnd = $matches[2];
+
+            if ($rawStart !== '' || $rawEnd !== '') {
+                if ($rawStart === '') {
+                    $suffixLength = (int) $rawEnd;
+                    $start = max(0, $fileSize - $suffixLength);
+                    $end = $fileSize - 1;
+                } else {
+                    $start = (int) $rawStart;
+                    $end = $rawEnd === ''
+                        ? min($start + self::OPEN_RANGE_CHUNK_BYTES - 1, $fileSize - 1)
+                        : min((int) $rawEnd, $fileSize - 1);
+                }
+
+                if ($start < 0 || $start > $end || $start >= $fileSize) {
+                    return response('', 416, [
+                        'Content-Range' => "bytes */{$fileSize}",
+                    ]);
+                }
+
+                $length = $end - $start + 1;
+
+                return response()->stream(function () use ($fullPath, $start, $length) {
+                    $this->streamFileSlice($fullPath, $start, $length);
+                }, 206, [
+                    'Content-Type' => $mimeType,
+                    'Accept-Ranges' => 'bytes',
+                    'Content-Length' => (string) $length,
+                    'Content-Range' => "bytes {$start}-{$end}/{$fileSize}",
+                    'Cache-Control' => 'private, max-age=3600',
+                ]);
+            }
+        }
+
+        if ($fileSize <= self::OPEN_RANGE_CHUNK_BYTES) {
+            return response()->file($fullPath, [
+                'Content-Type' => $mimeType,
+                'Accept-Ranges' => 'bytes',
+            ]);
+        }
+
+        return response()->stream(function () use ($fullPath, $fileSize) {
+            $this->streamFileSlice($fullPath, 0, $fileSize);
+        }, 200, [
             'Content-Type' => $mimeType,
             'Accept-Ranges' => 'bytes',
+            'Content-Length' => (string) $fileSize,
+            'Cache-Control' => 'private, max-age=3600',
         ]);
     }
 
@@ -124,6 +176,8 @@ class DemoController extends Controller
      */
     public function thumbnail(Demo $demo)
     {
+        $this->disableDebugbar();
+
         $userId = Auth::id();
         $canView = $demo->user_id === $userId || ($demo->song && $demo->song->isAccessibleBy($userId));
 
@@ -144,5 +198,50 @@ class DemoController extends Controller
             'Content-Type' => 'image/jpeg',
             'Cache-Control' => 'private, max-age=3600',
         ]);
+    }
+
+    private function streamFileSlice(string $fullPath, int $start, int $length): void
+    {
+        @set_time_limit(0);
+        while (ob_get_level() > 0) {
+            @ob_end_clean();
+        }
+
+        $handle = fopen($fullPath, 'rb');
+        if (! is_resource($handle)) {
+            return;
+        }
+
+        try {
+            if ($start > 0) {
+                fseek($handle, $start);
+            }
+
+            $remaining = $length;
+            while ($remaining > 0 && ! feof($handle)) {
+                if (connection_aborted()) {
+                    break;
+                }
+
+                $readSize = min(65536, $remaining);
+                $buffer = fread($handle, $readSize);
+                if ($buffer === false || $buffer === '') {
+                    break;
+                }
+
+                echo $buffer;
+                flush();
+                $remaining -= strlen($buffer);
+            }
+        } finally {
+            fclose($handle);
+        }
+    }
+
+    private function disableDebugbar(): void
+    {
+        if (app()->bound('debugbar')) {
+            app('debugbar')->disable();
+        }
     }
 }

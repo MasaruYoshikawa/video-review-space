@@ -2,7 +2,9 @@
     <div class="me-10 w-full pb-4 md:w-[220px]">
         <flux:navlist>
             <flux:navlist.item :href="route('settings.profile')" wire:navigate>{{ __('プロファイル') }}</flux:navlist.item>
-            <flux:navlist.item :href="route('settings.password')" wire:navigate>{{ __('パスワード') }}</flux:navlist.item>
+            @if (filled(auth()->user()?->password))
+                <flux:navlist.item :href="route('settings.password')" wire:navigate>{{ __('パスワード') }}</flux:navlist.item>
+            @endif
             {{-- <flux:navlist.item :href="route('settings.appearance')" wire:navigate>{{ __('表示方法') }}</flux:navlist.item> --}}
         </flux:navlist>
     </div>

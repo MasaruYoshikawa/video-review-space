@@ -7,7 +7,7 @@
             <flux:input wire:model="name" :label="__('名前')" type="text" required autofocus autocomplete="name" />
 
             <div>
-                <flux:input wire:model="email" :label="__('メールアドレス')" type="email" required autocomplete="email" />
+                <flux:input :value="$email" :label="__('メールアドレス')" type="email" autocomplete="email" disabled readonly />
 
                 @if (auth()->user() instanceof \Illuminate\Contracts\Auth\MustVerifyEmail &&! auth()->user()->hasVerifiedEmail())
                     <div>
@@ -29,7 +29,7 @@
             </div>
 
             <div>
-                <flux:input wire:model="part" :label="__('担当パート')" type="text"  autocomplete="part" />
+                <flux:input wire:model="part" :label="__('担当（役割）')" type="text" autocomplete="part" />
             </div>
 
             <div class="flex items-center gap-4">
@@ -43,6 +43,8 @@
             </div>
         </form>
 
-        <livewire:settings.delete-user-form />
+        @if (filled(auth()->user()?->password))
+            <livewire:settings.delete-user-form />
+        @endif
     </x-settings.layout>
 </section>

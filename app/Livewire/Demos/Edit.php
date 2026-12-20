@@ -22,6 +22,27 @@ class Edit extends Component
         $this->form->setDemoModel($demo, $demo->song_id);
     }
 
+    public function updateCut(): void
+    {
+        $demo = $this->form->demoModel;
+        $canEdit = $demo && ($demo->user_id === Auth::id() || ($demo->song && $demo->song->isEditableBy(Auth::id())));
+        abort_unless($canEdit, 403);
+
+        $validated = $this->validate([
+            'form.demo_name' => ['required', 'string', 'max:255'],
+            'form.description' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $demo->update([
+            'demo_name' => $validated['form']['demo_name'],
+            'description' => $validated['form']['description'] ?? '',
+        ]);
+
+        $this->form->setDemoModel($demo->fresh(), $demo->song_id);
+
+        session()->flash('cut_updated', __('demo.updated'));
+    }
+
     public function addComment(): void
     {
         $demo = $this->form->demoModel;

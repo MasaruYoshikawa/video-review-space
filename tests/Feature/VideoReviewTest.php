@@ -59,6 +59,24 @@ test('video play supports byte range seeking, prefers h264 proxy, and serves aut
     expect($proxyResponse->headers->get('Content-Type'))->toContain('video/mp4');
     expect($proxyResponse->headers->get('Accept-Ranges'))->toBe('bytes');
 
+    // Open-ended Range request on large local file caps response slice to 2 MB (IIS/FastCGI safe)
+    $largeData = str_repeat('A', 2200000);
+    Storage::disk('local')->put("demos/{$song->id}/large.mp4", $largeData);
+    $largeCut = Demo::create([
+        'demo_name' => 'Large Cut',
+        'song_id' => $song->id,
+        'user_id' => $owner->id,
+        'file_name' => "demos/{$song->id}/large.mp4",
+        'storage_disk' => 'local',
+    ]);
+
+    $openRange = $this->actingAs($owner)
+        ->withHeaders(['Range' => 'bytes=0-'])
+        ->get(route('demos.play', $largeCut));
+    $openRange->assertStatus(206);
+    expect($openRange->headers->get('Content-Range'))->toBe('bytes 0-2097151/2200000');
+    expect($openRange->headers->get('Content-Length'))->toBe('2097152');
+
     // Authorized owner can view thumbnail, unauthorized user gets 403
     $this->actingAs($owner)
         ->flushHeaders()
@@ -103,7 +121,7 @@ test('video upload dispatches GenerateVideoPreview and exits cleanly when ffmpeg
         ->set('form.demo_name', 'Cut v1')
         ->set('demo_file', $mp4)
         ->call('save')
-        ->assertRedirect('/songs/update/' . $song->id);
+        ->assertRedirect('/project/update/' . $song->id);
 
     $cut = Demo::where('song_id', $song->id)->firstOrFail();
     expect($cut->storage_disk)->toBe('local');
@@ -160,11 +178,12 @@ test('deleting a video cut removes original, preview proxy, and thumbnail', func
         'file_name' => "demos/{$song->id}/v2.mp4",
     ]);
 
-    // Project edit shows A/B video compare controls
+    // Project edit shows A/B video compare controls and valid Alpine date picker handler
     Livewire::actingAs($owner)
         ->test(SongsEdit::class, ['song' => $song])
         ->assertSee(__('song.compare_side_by_side'))
         ->assertSee('<video', false)
+        ->assertDontSee('x-on:click="try {', false)
         ->call('delete', $cut1->id);
 
     Storage::disk('local')->assertMissing("demos/{$song->id}/v1.mov");
@@ -203,15 +222,52 @@ test('cloud presign, completion, and signed temporaryUrl redirects enforce auth 
         ])
         ->assertStatus(422);
 
-    // Local mode response when uploads_disk=local
+    // Local chunked upload flow when uploads_disk=local
+    Storage::fake('local');
     config(['filesystems.uploads_disk' => 'local']);
-    $this->actingAs($owner)
+    $localPresign = $this->actingAs($owner)
         ->postJson(route('demos.presign', $song), [
             'filename' => 'cut.mp4',
-            'size_bytes' => 1024,
+            'size_bytes' => 10,
         ])
         ->assertOk()
-        ->assertJson(['mode' => 'local', 'disk' => 'local']);
+        ->assertJson(['mode' => 'local-chunked', 'disk' => 'local']);
+
+    $uploadId = $localPresign->json('upload_id');
+    $storageKey = $localPresign->json('storage_key');
+
+    $this->actingAs($owner)
+        ->post(route('demos.chunk', $song), [
+            'upload_id' => $uploadId,
+            'chunk_index' => 0,
+            'chunk' => UploadedFile::fake()->createWithContent('chunk0.part', 'HELLO'),
+        ])
+        ->assertOk();
+
+    $this->actingAs($owner)
+        ->post(route('demos.chunk', $song), [
+            'upload_id' => $uploadId,
+            'chunk_index' => 1,
+            'chunk' => UploadedFile::fake()->createWithContent('chunk1.part', 'WORLD'),
+        ])
+        ->assertOk();
+
+    $localComplete = $this->actingAs($owner)
+        ->postJson(route('demos.complete', $song), [
+            'demo_name' => 'Chunked Local MP4',
+            'storage_key' => $storageKey,
+            'storage_disk' => 'local',
+            'mime_type' => 'video/mp4',
+            'file_size_bytes' => 10,
+            'upload_id' => $uploadId,
+            'total_chunks' => 2,
+        ])
+        ->assertCreated();
+
+    Storage::disk('local')->assertExists($storageKey);
+    expect(Storage::disk('local')->get($storageKey))->toBe('HELLOWORLD');
+    $localCutId = $localComplete->json('demo_id');
+    Queue::assertPushed(GenerateVideoPreview::class, fn ($job) => $job->demoId === $localCutId);
 
     // Cloud R2 presign, complete, and temporaryUrl redirect via mocked r2 disk
     config(['filesystems.uploads_disk' => 'r2']);
@@ -226,6 +282,9 @@ test('cloud presign, completion, and signed temporaryUrl redirects enforce auth 
     $fakeR2->shouldReceive('exists')
         ->with("demos/{$song->id}/uploaded-cut.mp4")
         ->andReturn(true);
+    $fakeR2->shouldReceive('size')
+        ->with("demos/{$song->id}/uploaded-cut.mp4")
+        ->andReturn(500000);
     $fakeR2->shouldReceive('exists')
         ->with("demos/{$song->id}/thumbnails/thumb.jpg")
         ->andReturn(true);
@@ -287,4 +346,172 @@ test('cloud presign, completion, and signed temporaryUrl redirects enforce auth 
     $this->actingAs($owner)
         ->get(route('demos.thumbnail', $cut))
         ->assertRedirect('https://r2.example.com/signed-read');
+});
+
+test('instruction page renders updated video workflow guide in japanese and english without screenshots', function () {
+    $this->withSession(['applocale' => 'ja'])
+        ->get(route('instruction'))
+        ->assertOk()
+        ->assertSee('VideoReviewSpace 基本的な操作ガイド')
+        ->assertSee('動画バージョン比較')
+        ->assertDontSee('<img', false);
+
+    $this->withSession(['applocale' => 'en'])
+        ->get(route('instruction'))
+        ->assertOk()
+        ->assertSee('VideoReviewSpace User Guide')
+        ->assertSee('A/B Video Cut Compare')
+        ->assertDontSee('<img', false);
+});
+
+test('home page renders VideoReviewSpace features without legacy demo-hub images', function () {
+    expect(file_exists(public_path('images/cut-review-preview.png')))->toBeTrue();
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('VideoReviewSpace')
+        ->assertSee('国産')
+        ->assertSee('完全無料')
+        ->assertSee('images/cut-review-preview.png')
+        ->assertDontSee('welcome_main.png')
+        ->assertDontSee('name="selectlink"', false)
+        ->assertDontSee('M25.705,24.796', false);
+});
+
+test('terms of service page reflects VideoReviewSpace video files instead of song files', function () {
+    $this->get(route('tns.show'))
+        ->assertOk()
+        ->assertSee('VideoReviewSpace')
+        ->assertSee('動画ファイル')
+        ->assertDontSee('楽曲ファイル');
+});
+
+test('project and cut routes use /project and /cuts URL prefixes', function () {
+    $user = User::factory()->create(['tnsConsented' => true]);
+
+    expect(route('songs.index', [], false))->toBe('/project');
+    expect(route('songs.create', [], false))->toBe('/project/create');
+    expect(route('demos.index', [], false))->toBe('/cuts');
+    expect(route('demos.play', ['demo' => 1], false))->toBe('/cuts/1/play');
+
+    $this->actingAs($user)
+        ->get('/project')
+        ->assertOk();
+
+    $this->actingAs($user)
+        ->get('/cuts')
+        ->assertOk();
+});
+
+test('new users default to 2GB maxFileSize and complete enforces actual stored size', function () {
+    Storage::fake('local');
+    config(['filesystems.uploads_disk' => 'local']);
+
+    $defaultUser = User::factory()->create(['tnsConsented' => true]);
+    expect($defaultUser->fresh()->maxFileSize)->toBe(2048);
+
+    $smallLimitUser = User::factory()->create([
+        'tnsConsented' => true,
+        'maxDemos' => 15,
+        'maxFileSize' => 1, // 1 MB
+    ]);
+    $song = Song::create([
+        'song_name' => 'Size Check Project',
+        'user_id' => $smallLimitUser->id,
+        'group_type' => 1,
+    ]);
+
+    $this->actingAs($smallLimitUser)
+        ->get(route('demos.create', $song->id))
+        ->assertOk()
+        ->assertSee('ファイルを選択')
+        ->assertSee('選択されていません')
+        ->assertSee('最大 1MB');
+
+    // Presign rejects oversized upload upfront
+    $this->actingAs($smallLimitUser)
+        ->postJson(route('demos.presign', $song), [
+            'filename' => 'too-big.mp4',
+            'size_bytes' => 2 * 1024 * 1024,
+            'content_type' => 'video/mp4',
+        ])
+        ->assertStatus(422);
+
+    // Even if client lies about file_size_bytes at complete(), server checks actual stored size and deletes file
+    $spoofKey = "demos/{$song->id}/spoofed.mp4";
+    Storage::disk('local')->put($spoofKey, str_repeat('A', 2 * 1024 * 1024));
+
+    $res = $this->actingAs($smallLimitUser)
+        ->postJson(route('demos.complete', $song), [
+            'demo_name' => 'Spoofed Size Cut',
+            'storage_key' => $spoofKey,
+            'storage_disk' => 'local',
+            'mime_type' => 'video/mp4',
+            'file_size_bytes' => 100,
+        ])
+        ->assertStatus(422)
+        ->assertJson([
+            'message' => 'アップロードできるファイルの最大サイズは1MBです。',
+        ]);
+
+    Storage::disk('local')->assertMissing($spoofKey);
+});
+
+test('favicon lives in public and trusted ALB proxy headers preserve https scheme', function () {
+    expect(file_exists(public_path('titleheadericon.png')))->toBeTrue();
+    expect(filesize(public_path('titleheadericon.png')))->toBeGreaterThan(0);
+    expect(file_exists(public_path('favicon.ico')))->toBeTrue();
+    expect(filesize(public_path('favicon.ico')))->toBeGreaterThan(0);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('titleheadericon.png')
+        ->assertDontSee('storage/titleheadericon.png');
+
+    $this->withHeaders([
+        'X-Forwarded-Proto' => 'https',
+        'X-Forwarded-Host' => 'videoreview.example.com',
+        'X-Forwarded-Port' => '443',
+    ])->get('/')
+        ->assertOk();
+
+    expect(request()->isSecure())->toBeTrue();
+});
+
+test('authorized editor can rename cut and update description in demo edit', function () {
+    $owner = User::factory()->create(['tnsConsented' => true]);
+    $outsider = User::factory()->create(['tnsConsented' => true]);
+    $song = Song::create([
+        'song_name' => 'Rename Test Project',
+        'user_id' => $owner->id,
+        'group_type' => 1,
+    ]);
+    $cut = Demo::create([
+        'demo_name' => 'Old Cut Name',
+        'description' => 'Initial note',
+        'song_id' => $song->id,
+        'user_id' => $owner->id,
+        'file_name' => "demos/{$song->id}/cut.mp4",
+    ]);
+
+    Livewire::actingAs($owner)
+        ->test(\App\Livewire\Demos\Edit::class, ['demo' => $cut])
+        ->set('form.demo_name', 'Final Cut v2')
+        ->set('form.description', 'Audio leveled')
+        ->call('updateCut')
+        ->assertHasNoErrors()
+        ->assertSee('カット情報を更新しました。');
+
+    expect($cut->fresh()->demo_name)->toBe('Final Cut v2');
+    expect($cut->fresh()->description)->toBe('Audio leveled');
+
+    Livewire::actingAs($owner)
+        ->test(\App\Livewire\Demos\Edit::class, ['demo' => $cut])
+        ->set('form.demo_name', '')
+        ->call('updateCut')
+        ->assertHasErrors(['form.demo_name']);
+
+    $this->actingAs($outsider)
+        ->get(route('demos.edit', $cut))
+        ->assertForbidden();
 });

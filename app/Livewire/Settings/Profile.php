@@ -2,16 +2,18 @@
 
 namespace App\Livewire\Settings;
 
-use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
-use Illuminate\Validation\Rule;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 class Profile extends Component
 {
     public string $name = '';
+
+    #[Locked]
     public string $email = '';
+
     public string $part = '';
 
     /**
@@ -37,23 +39,10 @@ class Profile extends Component
 
         $validated = $this->validate([
             'name' => ['required', 'string', 'max:255'],
-
-            'email' => [
-                'required',
-                'string',
-                'lowercase',
-                'email',
-                'max:255',
-                Rule::unique(User::class)->ignore($user->id),
-            ],
+            'part' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $user->fill($validated);
-
-        if ($user->isDirty('email')) {
-            $user->email_verified_at = null;
-        }
-
+        $user->name = $validated['name'];
         $user->part = $this->part;
 
         $user->save();

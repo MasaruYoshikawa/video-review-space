@@ -42,28 +42,43 @@ class UploadPolicyService
     }
 
     /**
+     * Format a megabyte limit into a concise display label (e.g. 2048 -> 2GB).
+     */
+    public static function formatLimitLabel(int $maxFileSizeMb): string
+    {
+        if ($maxFileSizeMb >= 1024 && $maxFileSizeMb % 1024 === 0) {
+            return ($maxFileSizeMb / 1024) . 'GB（' . $maxFileSizeMb . 'MB）';
+        }
+
+        return $maxFileSizeMb . 'MB';
+    }
+
+    /**
      * Validate quota, file size, and extension against the user's plan.
      * Returns an error message string when rejected, or null when valid.
      */
     public function validateUpload(User $user, int $sizeBytes, string $extension): ?string
     {
-        if (Demo::where('user_id', '=', $user->id)->count() >= $user->maxDemos) {
-            return '現在のプランではデモは最大' . $user->maxDemos . '個までしか保存できません。それ以上保存する場合は、通常プランに切り替えてください。';
+        $maxDemos = (int) ($user->maxDemos ?? 15);
+        $maxFileSize = (int) ($user->maxFileSize ?? 2048);
+
+        if (Demo::where('user_id', '=', $user->id)->count() >= $maxDemos) {
+            return '保存できるカットは最大' . $maxDemos . '本までです。不要なカットを削除してからアップロードしてください。';
         }
 
         if ($sizeBytes <= 0) {
-            return 'ファイルサイズが0バイトです。ファイルを確認して下さい。';
+            return 'ファイルサイズが0バイトです。ファイルを確認してください。';
         }
 
-        if (($sizeBytes / 1024 / 1024) > $user->maxFileSize) {
-            return '現在のプランで保存できるファイルの最大サイズは' . $user->maxFileSize . 'MBです。それ以上大きいファイルを保存する場合は、通常プランに切り替えてください。';
+        if (($sizeBytes / 1024 / 1024) > $maxFileSize) {
+            return 'アップロードできるファイルの最大サイズは' . self::formatLimitLabel($maxFileSize) . 'です。';
         }
 
         $ext = strtolower(trim($extension));
         $allowed = $this->allowedExtensionsFor($user);
 
         if (! in_array($ext, $allowed, true)) {
-            return '現在のプランではファイル拡張子' . $ext . 'は保存出来ません。許可されている拡張子: ' . implode(', ', $allowed);
+            return 'このファイル形式（' . $ext . '）はアップロードできません。対応形式: ' . implode(', ', $allowed);
         }
 
         return null;

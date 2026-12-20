@@ -14,25 +14,24 @@ class master_data_Seeder extends Seeder
      */
     public function run(): void
     {
-            AllowUploadExtension::create([
-                'id' => 1,
-                'extensions' => 'mp3',
-            ]);
+        AllowUploadExtension::updateOrCreate(
+            ['id' => 1],
+            ['extensions' => 'mp4,mov,webm,m4v,mp3']
+        );
 
-            AllowUploadExtension::create([
-                'id' => 2,
-                'extensions' => 'mp3,aac,mp4,m4a,flac,wma,aiff,alac',
-            ]);
+        AllowUploadExtension::updateOrCreate(
+            ['id' => 2],
+            ['extensions' => 'mp4,mov,webm,mkv,avi,m4v,mp3,aac,m4a,flac,wav']
+        );
 
-            GroupType::create([
-                'id' => 1,
-                'type_name' => 'Artist',
-            ]);
+        GroupType::updateOrCreate(
+            ['id' => 1],
+            ['type_name' => 'クリエイター']
+        );
 
-            GroupType::create([
-                'id' => 2,
-                'type_name' => 'Listener',
-            ]);
-
+        GroupType::updateOrCreate(
+            ['id' => 2],
+            ['type_name' => 'レビュアー']
+        );
     }
 }

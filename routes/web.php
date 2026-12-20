@@ -44,20 +44,20 @@ Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function () {
 // Route::resource('songs', SongController::class);
 
 Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function() {
-    Route::get('/demos', \App\Livewire\Demos\Index::class)->name('demos.index');
-    Route::get('/demos/create/{songid}', \App\Livewire\Demos\Create::class)->name('demos.create');
-    Route::get('/demos/show/{demo}', \App\Livewire\Demos\Show::class)->name('demos.show');
-    Route::get('/demos/update/{demo}', \App\Livewire\Demos\Edit::class)->name('demos.edit');
-    Route::get('/demos/listener/show/{demo}', \App\Livewire\Demos\ShowListener::class)->name('demos.listener.show');
+    Route::get('/cuts', \App\Livewire\Demos\Index::class)->name('demos.index');
+    Route::get('/cuts/create/{songid}', \App\Livewire\Demos\Create::class)->name('demos.create');
+    Route::get('/cuts/show/{demo}', \App\Livewire\Demos\Show::class)->name('demos.show');
+    Route::get('/cuts/update/{demo}', \App\Livewire\Demos\Edit::class)->name('demos.edit');
+    Route::get('/cuts/listener/show/{demo}', \App\Livewire\Demos\ShowListener::class)->name('demos.listener.show');
 });
 
 Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function() {
-    Route::get('/songs', \App\Livewire\Songs\Index::class)->name('songs.index');
-    Route::get('/songs/create', \App\Livewire\Songs\Create::class)->name('songs.create');
-    Route::get('/songs/show/{song}', \App\Livewire\Songs\Show::class)->name('songs.show')->middleware(SongAccessible::class);
-    Route::get('/songs/update/{song}', \App\Livewire\Songs\Edit::class)->name('songs.edit')->middleware(SongAccessible::class);
-    Route::get('/songs/listener', \App\Livewire\Songs\IndexListener::class)->name('songs.listener.index');
-    Route::get('/songs/listener/show/{song}', \App\Livewire\Songs\ShowListener::class)->name('songs.listener.show')->middleware(SongReadable::class);
+    Route::get('/project', \App\Livewire\Songs\Index::class)->name('songs.index');
+    Route::get('/project/create', \App\Livewire\Songs\Create::class)->name('songs.create');
+    Route::get('/project/show/{song}', \App\Livewire\Songs\Show::class)->name('songs.show')->middleware(SongAccessible::class);
+    Route::get('/project/update/{song}', \App\Livewire\Songs\Edit::class)->name('songs.edit')->middleware(SongAccessible::class);
+    Route::get('/project/listener', \App\Livewire\Songs\IndexListener::class)->name('songs.listener.index');
+    Route::get('/project/listener/show/{song}', \App\Livewire\Songs\ShowListener::class)->name('songs.listener.show')->middleware(SongReadable::class);
 });
 
 Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function() {
@@ -94,10 +94,11 @@ Route::middleware(['auth', 'verified', 'setlocale'])->group(function() {
 
 Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function() {
     Route::get('/inquiry', \App\Livewire\Inquiry\Index::class)->name('inquiry.index');
-    Route::get('/demos/{demo}/play', [DemoController::class, 'play'])->name('demos.play');
-    Route::get('/demos/{demo}/thumbnail', [DemoController::class, 'thumbnail'])->name('demos.thumbnail');
-    Route::post('/songs/{song}/demos/presign', [VideoUploadController::class, 'presign'])->name('demos.presign');
-    Route::post('/songs/{song}/demos/complete', [VideoUploadController::class, 'complete'])->name('demos.complete');
+    Route::get('/cuts/{demo}/play', [DemoController::class, 'play'])->name('demos.play');
+    Route::get('/cuts/{demo}/thumbnail', [DemoController::class, 'thumbnail'])->name('demos.thumbnail');
+    Route::post('/project/{song}/cuts/presign', [VideoUploadController::class, 'presign'])->name('demos.presign');
+    Route::post('/project/{song}/cuts/chunk', [VideoUploadController::class, 'chunk'])->name('demos.chunk');
+    Route::post('/project/{song}/cuts/complete', [VideoUploadController::class, 'complete'])->name('demos.complete');
 });
 
 Route::get('/tnsshow', [TnsController::class, 'show'])->name('tns.show');

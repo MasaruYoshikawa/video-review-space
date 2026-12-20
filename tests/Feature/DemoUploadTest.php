@@ -34,7 +34,7 @@ test('demo upload stores file on local disk and handles missing extension config
         ->set('form.demo_name', 'First Take')
         ->set('demo_file', $file)
         ->call('save')
-        ->assertRedirect('/songs/update/' . $song->id);
+        ->assertRedirect('/project/update/' . $song->id);
 
     $demo = Demo::where('song_id', $song->id)->first();
     expect($demo)->not->toBeNull();
@@ -43,8 +43,8 @@ test('demo upload stores file on local disk and handles missing extension config
     AllowUploadExtension::create(['extensions' => 'mp3']);
     $this->actingAs($user)
         ->withSession(['message' => 'Upload flash message'])
-        ->get('/songs/update/' . $song->id)
+        ->get('/project/update/' . $song->id)
         ->assertOk()
         ->assertSee('Upload flash message')
-        ->assertSee('現在のプランではデモは最大1個までしか保存できません');
+        ->assertSee('保存できるカットは最大1本までです');
 });
