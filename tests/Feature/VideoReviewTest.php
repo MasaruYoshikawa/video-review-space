@@ -367,7 +367,8 @@ test('instruction page renders updated video workflow guide in japanese and engl
 test('home page renders VideoReviewSpace features without legacy demo-hub images', function () {
     expect(file_exists(public_path('images/cut-review-preview.png')))->toBeTrue();
 
-    $this->get(route('home'))
+    $this->withSession(['applocale' => 'ja'])
+        ->get(route('home'))
         ->assertOk()
         ->assertSee('VideoReviewSpace')
         ->assertSee('国産')
@@ -422,6 +423,7 @@ test('new users default to 2GB maxFileSize and complete enforces actual stored s
     ]);
 
     $this->actingAs($smallLimitUser)
+        ->withSession(['applocale' => 'ja'])
         ->get(route('demos.create', $song->id))
         ->assertOk()
         ->assertSee('ファイルを選択')
@@ -500,7 +502,7 @@ test('authorized editor can rename cut and update description in demo edit', fun
         ->set('form.description', 'Audio leveled')
         ->call('updateCut')
         ->assertHasNoErrors()
-        ->assertSee('カット情報を更新しました。');
+        ->assertSee(__('demo.updated'));
 
     expect($cut->fresh()->demo_name)->toBe('Final Cut v2');
     expect($cut->fresh()->description)->toBe('Audio leveled');
