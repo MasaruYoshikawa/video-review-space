@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>VideoReviewSpace - User Guide</title>
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
-        @include('partials.head')
+        @include('partials.head', [
+            'pageTitle' => 'User Guide | VideoReviewSpace',
+            'pageDescription' => 'Step-by-step VideoReviewSpace user guide covering video projects, cut uploads, timecoded feedback, A/B version comparison, and release schedules.',
+            'canonicalUrl' => route('instruction'),
+        ])
     </head>
 
 <body class="bg-[#FDFDFC] dark:bg-[#0a0a0a] text-[#1b1b18] dark:text-zinc-100 flex p-6 lg:p-8 min-h-screen flex-col">

@@ -2,6 +2,7 @@
 
 return [
     'title' => 'VideoReviewSpace | 動画レビュー＆公開スケジュール管理',
+    'meta_description' => 'YouTubeクリエイター・動画編集者向けの無料国産動画レビューツール。編集カットの限定共有、タイムコード付きコメント、A/Bバージョン比較、公開スケジュール管理をブラウザだけで完結。',
     'bodyHead' => 'VideoReviewSpace',
     'bodyFoot' => 'VideoReviewSpace',
     'mainPrefix' => 'YouTubeクリエイターと動画編集者のための制作スペース',

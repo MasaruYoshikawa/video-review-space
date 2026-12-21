@@ -1,2 +1,21 @@
 User-agent: *
-Disallow:
+Disallow: /dashboard
+Disallow: /project
+Disallow: /cuts
+Disallow: /groups
+Disallow: /schedule
+Disallow: /settings
+Allow: /inquiryNoAuth
+Disallow: /inquiry$
+Disallow: /adminuserlist
+Disallow: /auth/
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
+Disallow: /tns$
+Disallow: /changeToEN
+Disallow: /changeToJA
+
+Sitemap: https://video-review-space.jp/sitemap.xml

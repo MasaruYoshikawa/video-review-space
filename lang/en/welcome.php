@@ -2,6 +2,7 @@
 
 return [
     'title' => 'VideoReviewSpace | Collaborative Video Review & Release Hub',
+    'meta_description' => 'Free browser-based video review workspace for YouTube creators and video editors. Share private cuts, collect timecoded revision notes, compare versions A/B, and manage release schedules.',
     'bodyHead' => 'VideoReviewSpace',
     'bodyFoot' => 'VideoReviewSpace',
     'mainPrefix' => 'Built for YouTube creators & video editors',
