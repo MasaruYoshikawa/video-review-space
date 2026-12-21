@@ -1,7 +1,6 @@
 <?php
 
 use Stevebauman\Location\Facades\Location;
-use Stevebauman\Location\Position;
 
 test('locale switch routes redirect to home and persist session locale', function () {
     $this->get('/changeToEN')
@@ -13,14 +12,22 @@ test('locale switch routes redirect to home and persist session locale', functio
         ->assertSessionHas('applocale', 'ja');
 });
 
-test('setlocale caches detected locale in session instead of repeating geoip lookup', function () {
-    $position = new Position();
-    $position->countryName = 'United States';
+test('setlocale defaults to app locale without geoip lookup and respects session locale', function () {
+    config()->set('app.locale', 'ja');
 
-    Location::shouldReceive('get')
-        ->once()
-        ->andReturn($position);
+    Location::shouldReceive('get')->never();
 
-    $this->get('/')->assertOk()->assertSessionHas('applocale', 'en');
-    $this->get('/')->assertOk();
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('<html lang="ja">', false);
+
+    $this->withSession(['applocale' => 'en'])
+        ->get('/')
+        ->assertOk()
+        ->assertSee('<html lang="en">', false);
+
+    $this->withSession(['applocale' => 'fr'])
+        ->get('/')
+        ->assertOk()
+        ->assertSee('<html lang="ja">', false);
 });
