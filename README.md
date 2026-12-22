@@ -1,5 +1,7 @@
 # VideoReviewSpace 🎬
 
+**Live Site:** https://video-review-space.jp
+
 VideoReviewSpace is a collaborative video review, revision feedback, and release-schedule web application built for YouTube creators, video editors, and clients/sponsors (English + Japanese).
 
 ---
