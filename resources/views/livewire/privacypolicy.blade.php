@@ -111,7 +111,17 @@
     </section>
 
     <section class="mb-8">
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">第9条（プライバシーポリシーの変更）</h2>
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">第9条（Cookieおよびアクセス解析ツールの利用）</h2>
+        <div class="prose text-gray-600 space-y-2">
+          <p class="">本サービスでは，ログイン状態の維持，セキュリティ確保，言語設定の保持など，本サービスの提供に必要な範囲でCookieを使用しています。</p>
+          <p class="">また，本サービスの利用状況を把握し，品質向上および機能改善に役立てるため，Google LLCが提供するアクセス解析ツール「Googleアナリティクス（GA4）」を利用しています。GoogleアナリティクスはCookie等を利用して，閲覧ページURL，リファラ，利用端末・ブラウザ情報，IPアドレス等のアクセス情報をGoogle LLCへ送信します。なお，これらの情報には氏名やメールアドレスなど個人を特定する情報は含まれません。</p>
+          <p class="">Googleによるデータの収集・処理方法の詳細については，<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用</a>をご確認ください。</p>
+          <p class="">ユーザーは，ご利用のブラウザ設定でCookieを無効にするか，<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">Googleアナリティクス オプトアウト アドオン</a>を利用することにより，Googleアナリティクスによる情報収集を拒否することができます（ただし，必須Cookieを無効にした場合，ログインなど本サービスの一部機能が正常に動作しないことがあります）。</p>
+        </div>
+    </section>
+
+    <section class="mb-8">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">第10条（プライバシーポリシーの変更）</h2>
         <div class="prose text-gray-600">
           <p class="">本ポリシーの内容は，法令その他本ポリシーに別段の定めのある事項を除いて，ユーザーに通知することなく，変更することができるものとします。</p>
           <p class="">管理人が別途定める場合を除いて，変更後のプライバシーポリシーは，本ウェブサイトに掲載したときから効力を生じるものとします。</p>
@@ -119,7 +129,7 @@
     </section>
 
     <section class="mb-8">
-        <h2 class="text-xl font-semibold text-gray-800 mb-4">第10条（お問い合わせ窓口）</h2>
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">第11条（お問い合わせ窓口）</h2>
         <div class="prose text-gray-600">
         <p class="">本ポリシーに関するお問い合わせは，下記の窓口までお願いいたします。</p>
 
