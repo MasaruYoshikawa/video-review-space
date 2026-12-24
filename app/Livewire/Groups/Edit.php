@@ -4,19 +4,20 @@ namespace App\Livewire\Groups;
 
 use App\Models\User;
 use App\Models\Group;
+use App\Models\GroupInvitation;
 use Livewire\Component;
 use App\Models\GroupType;
 use App\Models\GroupUser;
 use App\Livewire\Forms\GroupForm;
 use App\Notifications\InviteUser;
-use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Str;
 
 class Edit extends Component
 {
     public GroupForm $form;
-    public $email;
+    public $email = '';
 
     public function mount(Group $group)
     {
@@ -36,46 +37,78 @@ class Edit extends Component
     {
         abort_unless($this->form->groupModel->isAccessibleBy(Auth::id()), 403);
 
-        if(User::where('email', '=', $this->email)->count() === 0){
-            session()->flash('invitaion_message', 'メールアドレスが' . config('app.name') . 'に登録されていません。');
-        }else{
+        $this->validate([
+            'email' => ['required', 'email', 'max:255'],
+        ]);
 
-            $register_user = User::where('email', '=', $this->email)->first();
-            $user = Auth::user();
-            $group_name = $this->form->groupModel->group_name;
+        $normalizedEmail = strtolower(trim((string) $this->email));
+        $inviter = Auth::user();
+        $groupId = $this->form->groupModel->id;
+        $groupName = $this->form->groupModel->group_name;
 
-            if(GroupUser::where('group_id', '=', $this->form->group_id)->where('user_id', '=', $register_user->id)->count() == 0)
-            {
-                GroupUser::insert(['group_id' => $this->form->group_id, 'user_id' => $register_user->id, 'tentative' => true]);
-            }
+        $registerUser = User::whereRaw('LOWER(email) = ?', [$normalizedEmail])->first();
 
-            Notification::route('mail', $register_user->email)->notify(new InviteUser($user,$group_name));
+        if (! $registerUser) {
+            $invitation = GroupInvitation::updateOrCreate(
+                [
+                    'group_id' => $groupId,
+                    'email' => $normalizedEmail,
+                ],
+                [
+                    'invited_by_user_id' => $inviter->id,
+                    'token' => Str::random(64),
+                    'accepted_at' => null,
+                    'expires_at' => now()->addDays(14),
+                ]
+            );
 
-            if (App::isLocale('en')) {
-                session()->flash('invitaion_message', 'Invitaion Sent');
-            }else{
-                session()->flash('invitaion_message', '送信が完了しました。');
-            }
+            $registrationUrl = route('register', [
+                'email' => $normalizedEmail,
+                'invite' => $invitation->token,
+            ]);
 
+            Notification::route('mail', $normalizedEmail)
+                ->notify(new InviteUser($inviter, $groupName, $registrationUrl));
+
+            $this->email = '';
+            session()->flash('invitaion_message', __('group.invitationsent_unregistered'));
+
+            return;
         }
 
+        if (GroupUser::where('group_id', '=', $groupId)->where('user_id', '=', $registerUser->id)->count() === 0) {
+            GroupUser::insert([
+                'group_id' => $groupId,
+                'user_id' => $registerUser->id,
+                'tentative' => true,
+            ]);
+        }
+
+        Notification::route('mail', $registerUser->email)->notify(new InviteUser($inviter, $groupName));
+
+        $this->email = '';
+        session()->flash('invitaion_message', __('group.invitationsent'));
     }
 
+    public function cancelInvitation(int $invitationId): void
+    {
+        abort_unless($this->form->groupModel->isOwnedBy(Auth::id()), 403);
+
+        GroupInvitation::where('id', $invitationId)
+            ->where('group_id', $this->form->groupModel->id)
+            ->delete();
+    }
 
     public function render()
     {
         $group = Group::find($this->form->groupModel->id);
         $users = $group->users;
+        $pendingInvitations = $group->pendingInvitations()->get();
         $group_types = GroupType::all();
 
-        if (Group::where('id', '=', $this->form->groupModel->id)->where('owner_user_id','=',Auth::Id())->count() === 0)
-        {
-            $groupOwner = false;
-        }else{
-            $groupOwner = true;
-        }
+        $groupOwner = $group->isOwnedBy(Auth::id());
 
-        return view('livewire.group.edit', compact('group', 'users', 'groupOwner', 'group_types'));
+        return view('livewire.group.edit', compact('group', 'users', 'pendingInvitations', 'groupOwner', 'group_types'));
     }
 
 

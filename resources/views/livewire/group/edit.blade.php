@@ -56,7 +56,7 @@
                     <tbody class="divide-y divide-gray-200 bg-white">
 
                     @foreach ($users as $user)
-                        <tr class="even:bg-gray-50" wire:key="{{ $user->id }}">
+                        <tr class="even:bg-gray-50" wire:key="user-{{ $user->id }}">
 
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $user->name }} {{ $user->group_user($group->id)?->tentative ? __('group.waitingforjoin') : '' }}</td>
                             <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $user->email }}</td>
@@ -79,6 +79,27 @@
 
                             @endif
 
+                        </tr>
+                    @endforeach
+
+                    @foreach ($pendingInvitations as $invitation)
+                        <tr class="even:bg-gray-50" wire:key="invite-{{ $invitation->id }}">
+                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ __('group.unregistered_invited') }}</td>
+                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $invitation->email }}</td>
+                            <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-400">-</td>
+
+                            @if($groupOwner)
+                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900">
+                                    <button
+                                        class="text-red-600 font-bold hover:text-red-900"
+                                        type="button"
+                                        wire:click="cancelInvitation({{ $invitation->id }})"
+                                        wire:confirm="{{ __('group.cancelinvitationconfirm') }}"
+                                    >
+                                        {{ __('group.cancelinvitation') }}
+                                    </button>
+                                </td>
+                            @endif
                         </tr>
                     @endforeach
 

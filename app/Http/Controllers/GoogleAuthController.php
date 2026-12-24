@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\GroupInvitationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -39,6 +40,11 @@ class GoogleAuthController extends Controller
                 $user->email_verified_at = now();
             }
             $user->save();
+
+            app(GroupInvitationService::class)->attachPendingInvitationsForUser(
+                $user,
+                $request->session()->pull('pending_group_invite_token')
+            );
 
             Auth::login($user);
             $request->session()->regenerate();

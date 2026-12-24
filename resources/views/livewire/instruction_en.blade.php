@@ -93,7 +93,7 @@
                         <li><strong>Reviewer / Client (Listener)</strong>: Read-only access from the Reviewer menu to watch cuts and post timecoded notes without upload or delete rights.</li>
                     </ul>
                 </li>
-                <li>Invite teammates by entering the email address of their registered VideoReviewSpace account. Invited users accept the invitation via <strong>Join</strong> on their Dashboard.</li>
+                <li>Invite teammates by entering their email address—even if they do not have a VideoReviewSpace account yet, they will receive a registration invite link and join automatically after signing up. Existing users can accept invitations via <strong>Join</strong> on their Dashboard.</li>
                 <li>On a project's edit page, select a team under <strong>Add Group</strong> to grant its members access.</li>
                 <li>Use <strong>Send Email</strong> on a team page to notify all active members at once when a new cut is ready.</li>
             </ol>

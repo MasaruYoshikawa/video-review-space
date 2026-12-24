@@ -44,6 +44,17 @@ class Group extends Model
         return $this->belongsTo(\App\Models\GroupType::class, 'group_type', 'id');
     }
 
+    public function pendingInvitations()
+    {
+        return $this->hasMany(GroupInvitation::class)
+            ->whereNull('accepted_at')
+            ->where(function ($query) {
+                $query->whereNull('expires_at')
+                    ->orWhere('expires_at', '>', now());
+            })
+            ->latest();
+    }
+
     /**
      * Determine whether the given user owns this group.
      */

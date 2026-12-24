@@ -39,11 +39,17 @@ return [
 
     //form_invitation
     'invitemember' => 'Invite Member',
+    'invite_hint' => 'You can also invite someone who does not have an account yet—they will join automatically after signing up.',
+    'invitationsent' => 'Invitation sent.',
+    'invitationsent_unregistered' => 'Invitation sent. They will join the group once they register.',
 
     //edit
     'part' => 'Role',
     'waitingforjoin' => '(waiting for join)',
+    'unregistered_invited' => 'Unregistered user (Invited)',
     'deletememberconfirm' => 'Are you sure you want to remove this user from group?',
-    'deletemember' => 'Delete From Group'
+    'deletemember' => 'Delete From Group',
+    'cancelinvitation' => 'Cancel Invitation',
+    'cancelinvitationconfirm' => 'Are you sure you want to cancel this invitation?',
 
 ];

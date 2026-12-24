@@ -38,11 +38,18 @@ return [
 
     //form_invitation
     'invitemember' => 'メンバー招待',
+    'invite_hint' => "未登録のメールアドレスでも招待メールを送信できます。\n相手が無料登録すると自動的にグループへ参加できます。",
+    'invitationsent' => '招待メールを送信しました。',
+    'invitationsent_unregistered' => '招待メールを送信しました。相手がアカウント登録するとグループに参加できます。',
 
     //edit
     'part' => '担当',
     'waitingforjoin' => '(参加待ち)',
+    'unregistered_invited' => '未登録ユーザー (招待中)',
     'deletememberconfirm' => 'このメンバーをグループから削除してもよろしいですか？',
-    'deletemember' => 'グループから削除'
+    'deletemember' => 'グループから削除',
+    'cancelinvitation' => '招待を取り消す',
+    'cancelinvitationconfirm' => 'この招待を取り消してもよろしいですか？',
+    'back' => '戻る',
 
 ];
