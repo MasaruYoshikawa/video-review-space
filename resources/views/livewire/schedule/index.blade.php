@@ -10,6 +10,30 @@
 {{-- @section('content') --}}
 
 <section class="w-full">
+    <style>
+        #calendar .fc-header-toolbar {
+            margin-bottom: 0.5rem !important;
+        }
+        #calendar .fc-toolbar-title {
+            font-size: 1.15rem !important;
+        }
+        #calendar .fc-button {
+            padding: 0.25rem 0.6rem !important;
+            font-size: 0.825rem !important;
+        }
+        #calendar .fc-col-header-cell-cushion {
+            padding: 3px 4px !important;
+            font-size: 0.8rem !important;
+        }
+        #calendar .fc-daygrid-day-number {
+            padding: 2px 5px !important;
+            font-size: 0.8rem !important;
+        }
+        #calendar .fc-daygrid-event {
+            font-size: 0.75rem !important;
+            padding: 0 3px !important;
+        }
+    </style>
 
     <div>
         <div class="relative w-full">
@@ -92,7 +116,7 @@
 
                 <div class="card">
                     <div class="card-body">
-                        <div id="calendar" style="width: 100%; min-height: 600px;"></div>
+                        <div id="calendar" style="width: 100%;"></div>
                     </div>
                 </div>
 
@@ -203,6 +227,10 @@
                     list:     '一覧'
                 },
                 initialView: 'dayGridMonth',
+                height: Math.max(500, Math.min(620, window.innerHeight - 210)),
+                expandRows: true,
+                fixedWeekCount: false,
+                dayMaxEvents: 3,
                 timeZone: 'Asia/Tokyo',
                 events: value,
                 // events: '/events',

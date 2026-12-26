@@ -36,8 +36,9 @@ class Create extends Component
             abort(403, 'Unauthorized action.');
         }
 
-        $this->start = date('Y-m-d');
-        $this->end = date('Y-m-d');
+        $today = now()->toDateString();
+        $this->start = $today;
+        $this->end = $today;
         $this->color = '#f6b73c';
     }
 

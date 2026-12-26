@@ -2,6 +2,7 @@
     'id',
     'name' => null,
     'wireModel' => null,
+    'value' => null,
     'required' => false,
     'label' => null,
     'inputClass' => 'w-full rounded-lg border border-zinc-300 bg-white py-2 ps-3 pe-9 text-sm text-gray-900 shadow-xs focus:border-blue-500 focus:ring-blue-500 dark:border-zinc-600 dark:bg-zinc-700 dark:text-white',
@@ -9,20 +10,46 @@
 
 @php
     $name ??= $id;
+    $initialIso = is_string($value) && trim($value) !== ''
+        ? substr(str_replace('/', '-', trim($value)), 0, 10)
+        : '';
+    $initialDisplay = $initialIso !== ''
+        ? str_replace('-', '/', $initialIso)
+        : '';
 @endphp
 
 @if(app()->isLocale('ja'))
     <div
         x-data="{
             @if($wireModel)
-                iso: @entangle($wireModel),
+                iso: $wire.entangle(@js($wireModel)),
             @else
-                iso: '',
+                iso: @js($initialIso),
             @endif
-            display: '',
+            display: @js($initialDisplay),
             init() {
-                this.syncDisplay(this.iso);
-                this.$watch('iso', (val) => this.syncDisplay(val));
+                const readCurrentIso = () => {
+                    if (typeof this.iso === 'string' && this.iso) {
+                        return this.iso;
+                    }
+                    @if($wireModel)
+                    if (typeof $wire !== 'undefined' && typeof $wire.get === 'function') {
+                        const wireVal = $wire.get(@js($wireModel));
+                        if (typeof wireVal === 'string' && wireVal) {
+                            return wireVal;
+                        }
+                    }
+                    @endif
+                    return @js($initialIso);
+                };
+
+                this.syncDisplay(readCurrentIso());
+                this.$nextTick(() => this.syncDisplay(readCurrentIso()));
+                this.$watch('iso', (val) => {
+                    if (typeof val === 'string') {
+                        this.syncDisplay(val);
+                    }
+                });
             },
             syncDisplay(val) {
                 if (!val) {
@@ -62,12 +89,13 @@
         class="relative flex items-center"
     >
         @if(! $wireModel)
-            <input type="hidden" id="{{ $id }}" name="{{ $name }}" x-model="iso" />
+            <input type="hidden" id="{{ $id }}" name="{{ $name }}" value="{{ $initialIso }}" x-model="iso" />
         @endif
 
         <input
             type="text"
             @if($wireModel) id="{{ $id }}" name="{{ $name }}" @endif
+            value="{{ $initialDisplay }}"
             x-model="display"
             x-on:change="onTextChange()"
             placeholder="yyyy/mm/dd"
@@ -86,6 +114,7 @@
         <input
             type="date"
             x-ref="picker"
+            value="{{ $initialIso }}"
             x-model="iso"
             x-on:input="syncDisplay($el.value)"
             x-on:change="iso = $el.value; syncDisplay($el.value)"
@@ -106,6 +135,7 @@
         type="date"
         id="{{ $id }}"
         name="{{ $name }}"
+        :value="$initialIso"
         :required="$required"
         class="text-gray-900 text-sm rounded-lg"
     />

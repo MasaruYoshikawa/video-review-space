@@ -35,13 +35,13 @@
                     <div class="flex justify-left space-x-4">
                         <div class='w-44 space-y-2'>
                             <label for="start" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">{{__('schedule.start')}}</label>
-                            <x-locale-date-input id="start" name="start" wire-model="start" :required="true" :label="__('schedule.start')" />
+                            <x-locale-date-input id="start" name="start" wire-model="start" :value="$start" :required="true" :label="__('schedule.start')" />
                             <flux:input type='time' wire:model="startTime" id="startTime" name='startTime' class=' text-gray-900 text-sm rounded-lg'>
                             </flux:input>
                         </div>
                         <div class='w-44 space-y-2'>
                             <label for="end" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">{{__('schedule.end')}}</label>
-                            <x-locale-date-input id="end" name="end" wire-model="end" :required="true" :label="__('schedule.end')" />
+                            <x-locale-date-input id="end" name="end" wire-model="end" :value="$end" :required="true" :label="__('schedule.end')" />
                             <flux:input type='time' wire:model="endTime" id="endTime" name='endTime' class=' text-gray-900 text-sm rounded-lg'>
                             </flux:input>
                         </div>
