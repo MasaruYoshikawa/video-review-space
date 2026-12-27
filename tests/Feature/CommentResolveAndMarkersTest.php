@@ -134,7 +134,7 @@ test('authorized user can export premiere csv and davinci edl markers while unau
 
     $premiereRes->assertOk();
     $csv = $premiereRes->getContent();
-    expect($csv)->toContain('Marker Name,Description,In,Out,Duration,Marker Type');
+    expect($csv)->toContain('"Marker Name",Description,In,Out,Duration,"Marker Type"');
     expect($csv)->toContain('00:00:15:00');
     expect($csv)->toContain('00:01:24:00');
     expect($csv)->toContain('テロップ位置を少し上げる');
