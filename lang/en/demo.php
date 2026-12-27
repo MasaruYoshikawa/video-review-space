@@ -88,4 +88,19 @@ return [
     'export_premiere_hint' => 'Download Premiere Pro marker CSV',
     'export_davinci_hint' => 'Download DaVinci Resolve timeline marker EDL',
 
+    // on-video drawing annotations
+    'annotation_draw' => 'Draw on Video',
+    'annotation_done' => 'Finish Drawing',
+    'annotation_hint' => 'Drag directly over the paused frame to draw, then submit your note below',
+    'annotation_undo' => 'Undo',
+    'annotation_clear' => 'Clear',
+    'annotation_close' => 'Hide Drawing',
+    'annotation_attached' => 'Drawing attached',
+    'annotation_badge' => 'Drawing',
+    'annotation_view' => 'Click to view drawing on frame',
+    'tool_arrow' => 'Arrow',
+    'tool_rect' => 'Box',
+    'tool_circle' => 'Circle',
+    'tool_pen' => 'Pen',
+
 ];

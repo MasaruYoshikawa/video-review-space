@@ -88,4 +88,19 @@ return [
     'export_premiere_hint' => 'Adobe Premiere Pro にそのまま読み込めるマーカーCSVをダウンロード',
     'export_davinci_hint' => 'DaVinci Resolve のタイムラインマーカー用EDLをダウンロード',
 
+    // on-video drawing annotations
+    'annotation_draw' => '映像に描画',
+    'annotation_done' => '描画モード終了',
+    'annotation_hint' => '一時停止した映像の上をドラッグして矢印や枠を描き、下のコメントと一緒に保存できます',
+    'annotation_undo' => '1つ戻す',
+    'annotation_clear' => '消去',
+    'annotation_close' => '描画を閉じる',
+    'annotation_attached' => '映像への描画あり',
+    'annotation_badge' => '描画あり',
+    'annotation_view' => 'クリックして映像上の描画を表示',
+    'tool_arrow' => '矢印',
+    'tool_rect' => '四角',
+    'tool_circle' => '丸',
+    'tool_pen' => 'ペン',
+
 ];

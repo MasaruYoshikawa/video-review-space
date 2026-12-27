@@ -10,27 +10,115 @@ trait HandlesDemoComments
 {
     public ?int $timestampSeconds = null;
 
+    public ?string $annotationPayload = null;
+
     public string $commentFilter = 'all';
 
     /**
-     * Validate and persist a comment (with optional playback timestamp) for an authorized demo.
+     * Validate and persist a comment (with optional playback timestamp & on-video drawing) for an authorized demo.
      */
     protected function storeCommentForDemo(Demo $demo): void
     {
         $this->validate([
             'form.comment' => ['required', 'string', 'max:255'],
             'timestampSeconds' => ['nullable', 'integer', 'min:0', 'max:86400'],
+            'annotationPayload' => ['nullable', 'string', 'max:65535'],
         ]);
+
+        $sanitizedAnnotation = $this->sanitizeAnnotationPayload($this->annotationPayload);
 
         Comment::create([
             'comment' => $this->form->comment,
             'timestamp_seconds' => $this->timestampSeconds,
+            'annotation_json' => $sanitizedAnnotation,
             'demo_id' => $demo->id,
             'user_id' => Auth::id(),
         ]);
 
         $this->form->comment = '';
         $this->timestampSeconds = null;
+        $this->annotationPayload = null;
+        $this->dispatch('clear-video-annotation');
+    }
+
+    /**
+     * Sanitize normalized [0..1] vector drawing shapes from the browser canvas.
+     *
+     * @return array{shapes: list<array<string, mixed>>}|null
+     */
+    protected function sanitizeAnnotationPayload(?string $raw): ?array
+    {
+        if (! is_string($raw) || trim($raw) === '') {
+            return null;
+        }
+
+        $decoded = json_decode($raw, true);
+        if (! is_array($decoded) || ! isset($decoded['shapes']) || ! is_array($decoded['shapes'])) {
+            return null;
+        }
+
+        $clamp = static fn (mixed $v): float => round(max(0.0, min(1.0, (float) $v)), 4);
+        $allowedTypes = ['freehand', 'arrow', 'rect', 'circle'];
+        $cleanShapes = [];
+
+        foreach (array_slice($decoded['shapes'], 0, 30) as $shape) {
+            if (! is_array($shape)) {
+                continue;
+            }
+
+            $type = (string) ($shape['type'] ?? '');
+            if (! in_array($type, $allowedTypes, true)) {
+                continue;
+            }
+
+            $color = (string) ($shape['color'] ?? '#ef4444');
+            if (! preg_match('/^#[0-9a-fA-F]{6}$/', $color)) {
+                $color = '#ef4444';
+            }
+
+            $width = round(max(0.002, min(0.02, (float) ($shape['width'] ?? 0.005))), 4);
+
+            if ($type === 'freehand') {
+                $rawPoints = $shape['points'] ?? [];
+                if (! is_array($rawPoints) || count($rawPoints) < 2) {
+                    continue;
+                }
+                $points = [];
+                foreach (array_slice($rawPoints, 0, 400) as $pt) {
+                    if (is_array($pt) && count($pt) >= 2 && is_numeric($pt[0]) && is_numeric($pt[1])) {
+                        $points[] = [$clamp($pt[0]), $clamp($pt[1])];
+                    }
+                }
+                if (count($points) < 2) {
+                    continue;
+                }
+                $cleanShapes[] = [
+                    'type' => 'freehand',
+                    'color' => strtolower($color),
+                    'width' => $width,
+                    'points' => $points,
+                ];
+            } else {
+                if (! isset($shape['x1'], $shape['y1'], $shape['x2'], $shape['y2'])) {
+                    continue;
+                }
+                $cleanShapes[] = [
+                    'type' => $type,
+                    'color' => strtolower($color),
+                    'width' => $width,
+                    'x1' => $clamp($shape['x1']),
+                    'y1' => $clamp($shape['y1']),
+                    'x2' => $clamp($shape['x2']),
+                    'y2' => $clamp($shape['y2']),
+                ];
+            }
+        }
+
+        if (empty($cleanShapes)) {
+            return null;
+        }
+
+        return ['shapes' => $cleanShapes];
     }
 
     /**

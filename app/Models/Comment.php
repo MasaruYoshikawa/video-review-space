@@ -16,6 +16,7 @@ class Comment extends Model
     protected $fillable = [
         'comment',
         'timestamp_seconds',
+        'annotation_json',
         'resolved_at',
         'resolved_by_user_id',
         'demo_id',
@@ -29,8 +30,15 @@ class Comment extends Model
     {
         return [
             'timestamp_seconds' => 'integer',
+            'annotation_json' => 'array',
             'resolved_at' => 'datetime',
         ];
+    }
+
+    public function hasAnnotation(): bool
+    {
+        return is_array($this->annotation_json)
+            && ! empty($this->annotation_json['shapes']);
     }
 
     public function isResolved(): bool
