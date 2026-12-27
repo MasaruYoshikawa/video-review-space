@@ -24,7 +24,7 @@ test('cut owner can trigger ai video review and daily quota is enforced', functi
     config()->set('services.gemini.max_duration_seconds', 900);
 
     $owner = User::factory()->create();
-    $song = Song::create(['song_name' => 'Test Project', 'user_id' => $owner->id]);
+    $song = Song::create(['song_name' => 'Test Project', 'user_id' => $owner->id, 'group_type' => 1]);
     $demo = Demo::create([
         'demo_name' => 'Rough Cut v1',
         'song_id' => $song->id,
@@ -71,7 +71,7 @@ test('reviewer listener cannot trigger ai review on a shared cut', function () {
 
     $owner = User::factory()->create();
     $listener = User::factory()->create();
-    $song = Song::create(['song_name' => 'Client Project', 'user_id' => $owner->id]);
+    $song = Song::create(['song_name' => 'Client Project', 'user_id' => $owner->id, 'group_type' => 1]);
     $demo = Demo::create([
         'demo_name' => 'Client Cut',
         'song_id' => $song->id,
@@ -145,7 +145,7 @@ test('generate ai video review job uploads to gemini, saves structured review, a
     ]);
 
     $owner = User::factory()->create();
-    $song = Song::create(['song_name' => 'Review Job Project', 'user_id' => $owner->id]);
+    $song = Song::create(['song_name' => 'Review Job Project', 'user_id' => $owner->id, 'group_type' => 1]);
     $demo = Demo::create([
         'demo_name' => 'Intro Cut',
         'song_id' => $song->id,

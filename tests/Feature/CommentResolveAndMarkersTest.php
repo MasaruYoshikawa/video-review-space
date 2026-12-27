@@ -16,7 +16,7 @@ uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
 test('cut owner can resolve and reopen comments and filter by status', function () {
     $owner = User::factory()->create(['name' => 'Editor Owner']);
     $reviewer = User::factory()->create(['name' => 'Client Reviewer']);
-    $song = Song::create(['song_name' => 'Vlog Ep 1', 'user_id' => $owner->id]);
+    $song = Song::create(['song_name' => 'Vlog Ep 1', 'user_id' => $owner->id, 'group_type' => 1]);
     $demo = Demo::create([
         'demo_name' => 'Cut v1',
         'song_id' => $song->id,
@@ -66,7 +66,7 @@ test('cut owner can resolve and reopen comments and filter by status', function 
 test('listener cannot resolve another users comment', function () {
     $owner = User::factory()->create();
     $listener = User::factory()->create();
-    $song = Song::create(['song_name' => 'Shared Video', 'user_id' => $owner->id]);
+    $song = Song::create(['song_name' => 'Shared Video', 'user_id' => $owner->id, 'group_type' => 1]);
     $demo = Demo::create([
         'demo_name' => 'Cut v1',
         'song_id' => $song->id,
@@ -99,7 +99,7 @@ test('listener cannot resolve another users comment', function () {
 test('authorized user can export premiere csv and davinci edl markers while unauthorized user gets 403', function () {
     $owner = User::factory()->create(['name' => 'Masaru', 'tnsConsented' => 1]);
     $outsider = User::factory()->create(['tnsConsented' => 1]);
-    $song = Song::create(['song_name' => 'Hokkaido Trip', 'user_id' => $owner->id]);
+    $song = Song::create(['song_name' => 'Hokkaido Trip', 'user_id' => $owner->id, 'group_type' => 1]);
     $demo = Demo::create([
         'demo_name' => 'Cut v1',
         'song_id' => $song->id,

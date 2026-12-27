@@ -11,7 +11,7 @@ uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
 
 test('user can save sanitized on-video drawing annotation with a timecoded comment', function () {
     $owner = User::factory()->create();
-    $song = Song::create(['song_name' => 'Annotation Project', 'user_id' => $owner->id]);
+    $song = Song::create(['song_name' => 'Annotation Project', 'user_id' => $owner->id, 'group_type' => 1]);
     $demo = Demo::create([
         'demo_name' => 'Cut v1',
         'song_id' => $song->id,
@@ -63,8 +63,8 @@ test('user can save sanitized on-video drawing annotation with a timecoded comme
     // Coordinates clamped to [0, 1] and hex normalized
     expect($comment->annotation_json['shapes'][0]['type'])->toBe('arrow');
     expect($comment->annotation_json['shapes'][0]['color'])->toBe('#ef4444');
-    expect($comment->annotation_json['shapes'][0]['x1'])->toBe(0);
-    expect($comment->annotation_json['shapes'][0]['x2'])->toBe(1);
+    expect($comment->annotation_json['shapes'][0]['x1'])->toEqual(0);
+    expect($comment->annotation_json['shapes'][0]['x2'])->toEqual(1);
 
     // Invalid color fell back safely to #ef4444 and invalid shape type stripped
     expect($comment->annotation_json['shapes'][1]['type'])->toBe('freehand');
