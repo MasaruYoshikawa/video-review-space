@@ -45,4 +45,11 @@ return [
         'measurement_id' => env('GA_MEASUREMENT_ID'),
     ],
 
+    'gemini' => [
+        'api_key' => env('GEMINI_API_KEY'),
+        'model' => env('GEMINI_VIDEO_MODEL', 'gemini-3.5-flash-lite'),
+        'daily_limit_per_user' => (int) env('AI_REVIEW_DAILY_LIMIT', 3),
+        'max_duration_seconds' => (int) env('AI_REVIEW_MAX_DURATION_SECONDS', 900),
+    ],
+
 ];

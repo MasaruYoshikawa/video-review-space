@@ -233,4 +233,14 @@ class Demo extends Model
     {
         return Comment::where('demo_id', '=', $demo_id)->count();
     }
+
+    public function aiReviews()
+    {
+        return $this->hasMany(DemoAiReview::class)->latest();
+    }
+
+    public function latestAiReview()
+    {
+        return $this->hasOne(DemoAiReview::class)->latestOfMany();
+    }
 }

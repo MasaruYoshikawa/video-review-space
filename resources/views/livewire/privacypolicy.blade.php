@@ -117,6 +117,7 @@
           <p class="">また，本サービスの利用状況を把握し，品質向上および機能改善に役立てるため，Google LLCが提供するアクセス解析ツール「Googleアナリティクス（GA4）」を利用しています。GoogleアナリティクスはCookie等を利用して，閲覧ページURL，リファラ，利用端末・ブラウザ情報，IPアドレス等のアクセス情報をGoogle LLCへ送信します。なお，これらの情報には氏名やメールアドレスなど個人を特定する情報は含まれません。</p>
           <p class="">Googleによるデータの収集・処理方法の詳細については，<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用</a>をご確認ください。</p>
           <p class="">ユーザーは，ご利用のブラウザ設定でCookieを無効にするか，<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">Googleアナリティクス オプトアウト アドオン</a>を利用することにより，Googleアナリティクスによる情報収集を拒否することができます（ただし，必須Cookieを無効にした場合，ログインなど本サービスの一部機能が正常に動作しないことがあります）。</p>
+          <p class="">また，ユーザーが「AI動画レビュー」機能を明示的に実行した場合，解析対象のカット動画データが一時的にGoogle LLCの提供するGemini APIへ送信されます。送信されたファイルは解析完了後に速やかに削除されます。</p>
         </div>
     </section>
 

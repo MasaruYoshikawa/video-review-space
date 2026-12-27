@@ -207,6 +207,8 @@
                         </div>
                     </div>
 
+                    @include('livewire.demo.partials.ai-review')
+
                     <form method="POST" wire:submit="addComment" role="form" enctype="multipart/form-data">
                         {{ method_field('PATCH') }}
                         @csrf

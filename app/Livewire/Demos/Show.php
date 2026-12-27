@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Demos;
 
+use App\Livewire\Concerns\HandlesDemoAiReview;
 use App\Livewire\Concerns\HandlesDemoComments;
 use App\Livewire\Forms\DemoForm;
 use App\Models\Demo;
@@ -10,6 +11,7 @@ use Livewire\Component;
 
 class Show extends Component
 {
+    use HandlesDemoAiReview;
     use HandlesDemoComments;
 
     public DemoForm $form;
