@@ -3,12 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\DemoRequest;
+use App\Models\Comment;
 use App\Models\Demo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class DemoController extends Controller
@@ -198,6 +200,135 @@ class DemoController extends Controller
             'Content-Type' => 'image/jpeg',
             'Cache-Control' => 'private, max-age=3600',
         ]);
+    }
+
+    /**
+     * Export timecoded review notes (and optionally completed AI suggestions) as
+     * Premiere Pro Marker CSV or DaVinci Resolve EDL markers.
+     */
+    public function exportMarkers(Request $request, Demo $demo)
+    {
+        $userId = Auth::id();
+        $canView = $demo->user_id === $userId || ($demo->song && $demo->song->isAccessibleBy($userId));
+        abort_unless($canView, 403);
+
+        $format = strtolower((string) $request->query('format', 'premiere'));
+        if (! in_array($format, ['premiere', 'davinci'], true)) {
+            $format = 'premiere';
+        }
+
+        $includeResolved = $request->boolean('include_resolved', true);
+
+        $commentsQuery = Comment::with('user')
+            ->where('demo_id', $demo->id);
+
+        if (! $includeResolved) {
+            $commentsQuery->whereNull('resolved_at');
+        }
+
+        $comments = $commentsQuery
+            ->orderByRaw('COALESCE(timestamp_seconds, 0) ASC')
+            ->orderBy('created_at')
+            ->get();
+
+        $markers = [];
+        foreach ($comments as $comment) {
+            $sec = max(0, (int) ($comment->timestamp_seconds ?? 0));
+            $author = $comment->user?->name ?: 'Reviewer';
+            $statusPrefix = $comment->isResolved() ? '[Resolved] ' : '';
+            $cleanText = preg_replace('/\s+/u', ' ', trim($comment->comment)) ?: '';
+            $markers[] = [
+                'seconds' => $sec,
+                'name' => $statusPrefix . $author,
+                'description' => $cleanText,
+                'resolved' => $comment->isResolved(),
+            ];
+        }
+
+        $slug = Str::slug($demo->demo_name ?: 'cut-' . $demo->id) ?: ('cut-' . $demo->id);
+
+        if ($format === 'davinci') {
+            $edl = $this->buildDavinciEdl($demo->demo_name ?: $slug, $markers);
+
+            return response($edl, 200, [
+                'Content-Type' => 'text/plain; charset=UTF-8',
+                'Content-Disposition' => 'attachment; filename="' . $slug . '-markers-davinci.edl"',
+                'Cache-Control' => 'no-store',
+            ]);
+        }
+
+        $csv = $this->buildPremiereCsv($markers);
+
+        return response($csv, 200, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="' . $slug . '-markers-premiere.csv"',
+            'Cache-Control' => 'no-store',
+        ]);
+    }
+
+    /**
+     * @param  list<array{seconds: int, name: string, description: string, resolved: bool}>  $markers
+     */
+    private function buildPremiereCsv(array $markers): string
+    {
+        $handle = fopen('php://temp', 'r+');
+        // UTF-8 BOM for reliable Japanese text import in Premiere Pro & Excel
+        fwrite($handle, "\xEF\xBB\xBF");
+        fputcsv($handle, ['Marker Name', 'Description', 'In', 'Out', 'Duration', 'Marker Type']);
+
+        foreach ($markers as $m) {
+            $tc = $this->formatSmpteTimecode($m['seconds']);
+            fputcsv($handle, [
+                $m['name'],
+                $m['description'],
+                $tc,
+                $tc,
+                '00:00:00:00',
+                'Comment',
+            ]);
+        }
+
+        rewind($handle);
+        $csv = stream_get_contents($handle) ?: '';
+        fclose($handle);
+
+        return $csv;
+    }
+
+    /**
+     * @param  list<array{seconds: int, name: string, description: string, resolved: bool}>  $markers
+     */
+    private function buildDavinciEdl(string $title, array $markers): string
+    {
+        $safeTitle = preg_replace('/[\r\n]+/', ' ', trim($title)) ?: 'VideoReviewSpace';
+        $lines = [
+            "TITLE: {$safeTitle}",
+            'FCM: NON-DROP FRAME',
+            '',
+        ];
+
+        foreach ($markers as $idx => $m) {
+            $num = sprintf('%03d', $idx + 1);
+            $tcIn = $this->formatSmpteTimecode($m['seconds'], 0);
+            $tcOut = $this->formatSmpteTimecode($m['seconds'], 1);
+            $color = $m['resolved'] ? 'ResolveColorGreen' : 'ResolveColorRed';
+            $note = str_replace(['|', "\r", "\n"], ['/', ' ', ' '], $m['name'] . ': ' . $m['description']);
+
+            $lines[] = "{$num}  001      V     C        {$tcIn} {$tcOut} {$tcIn} {$tcOut}";
+            $lines[] = "|C:{$color} |M:{$note} |D:1";
+            $lines[] = '';
+        }
+
+        return implode("\r\n", $lines);
+    }
+
+    private function formatSmpteTimecode(int $seconds, int $frames = 0): string
+    {
+        $hours = intdiv($seconds, 3600);
+        $minutes = intdiv($seconds % 3600, 60);
+        $secs = $seconds % 60;
+
+        return sprintf('%02d:%02d:%02d:%02d', $hours, $minutes, $secs, $frames);
     }
 
     private function streamFileSlice(string $fullPath, int $start, int $length): void

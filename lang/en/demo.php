@@ -73,4 +73,19 @@ return [
     'ai_daily_limit_reached' => 'Daily AI review limit (:limit/day) reached. Please try again tomorrow.',
     'ai_failed_generic' => 'AI review failed. Please try again later.',
 
+    // comment resolve & NLE marker export
+    'status' => 'Status',
+    'status_unresolved' => 'Open',
+    'status_resolved' => 'Resolved',
+    'mark_resolved' => 'Mark as resolved',
+    'mark_unresolved' => 'Reopen note',
+    'resolved_by' => 'Resolved by :name',
+    'filter_all' => 'All',
+    'filter_unresolved' => 'Open',
+    'filter_resolved' => 'Resolved',
+    'no_comments_match' => 'No comments match this filter.',
+    'export_markers_label' => 'Export NLE Markers',
+    'export_premiere_hint' => 'Download Premiere Pro marker CSV',
+    'export_davinci_hint' => 'Download DaVinci Resolve timeline marker EDL',
+
 ];

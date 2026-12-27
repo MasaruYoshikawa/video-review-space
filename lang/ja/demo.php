@@ -73,4 +73,19 @@ return [
     'ai_daily_limit_reached' => '本日のAIレビュー上限（1日 :limit 回）に達しました。明日再度お試しください。',
     'ai_failed_generic' => 'AIレビューの生成に失敗しました。時間をおいて再度お試しください。',
 
+    // comment resolve & NLE marker export
+    'status' => '対応状況',
+    'status_unresolved' => '未対応',
+    'status_resolved' => '修正済み',
+    'mark_resolved' => '修正済みにする',
+    'mark_unresolved' => '未対応に戻す',
+    'resolved_by' => '修正済み（:name）',
+    'filter_all' => 'すべて',
+    'filter_unresolved' => '未対応',
+    'filter_resolved' => '修正済み',
+    'no_comments_match' => '該当するコメントはありません。',
+    'export_markers_label' => '編集ソフト用マーカー出力',
+    'export_premiere_hint' => 'Adobe Premiere Pro にそのまま読み込めるマーカーCSVをダウンロード',
+    'export_davinci_hint' => 'DaVinci Resolve のタイムラインマーカー用EDLをダウンロード',
+
 ];

@@ -13,7 +13,14 @@ class Comment extends Model
      *
      * @var array<int, string>
      */
-    protected $fillable = ['comment', 'timestamp_seconds', 'demo_id', 'user_id'];
+    protected $fillable = [
+        'comment',
+        'timestamp_seconds',
+        'resolved_at',
+        'resolved_by_user_id',
+        'demo_id',
+        'user_id',
+    ];
 
     /**
      * @return array<string, string>
@@ -22,7 +29,13 @@ class Comment extends Model
     {
         return [
             'timestamp_seconds' => 'integer',
+            'resolved_at' => 'datetime',
         ];
+    }
+
+    public function isResolved(): bool
+    {
+        return $this->resolved_at !== null;
     }
 
     /**
@@ -49,6 +62,11 @@ class Comment extends Model
     public function user()
     {
         return $this->belongsTo(User::class, 'user_id', 'id');
+    }
+
+    public function resolvedBy()
+    {
+        return $this->belongsTo(User::class, 'resolved_by_user_id', 'id');
     }
 
 }

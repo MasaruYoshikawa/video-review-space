@@ -249,11 +249,65 @@
         </div>
     </div>
 
+    @php
+        $counts = $this->commentCounts();
+        $exportIncludeResolved = $commentFilter === 'unresolved' ? 0 : 1;
+    @endphp
+
     <div class="flow-root">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+                <button
+                    type="button"
+                    wire:click="setCommentFilter('all')"
+                    class="rounded-full px-3 py-1 text-xs font-semibold transition {{ $commentFilter === 'all' ? 'bg-zinc-900 text-white dark:bg-white dark:text-zinc-900' : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300' }}"
+                >
+                    {{ __('demo.filter_all') }} ({{ $counts['all'] }})
+                </button>
+                <button
+                    type="button"
+                    wire:click="setCommentFilter('unresolved')"
+                    class="rounded-full px-3 py-1 text-xs font-semibold transition {{ $commentFilter === 'unresolved' ? 'bg-amber-600 text-white' : 'bg-amber-50 text-amber-800 hover:bg-amber-100 dark:bg-amber-950/40 dark:text-amber-300' }}"
+                >
+                    {{ __('demo.filter_unresolved') }} ({{ $counts['unresolved'] }})
+                </button>
+                <button
+                    type="button"
+                    wire:click="setCommentFilter('resolved')"
+                    class="rounded-full px-3 py-1 text-xs font-semibold transition {{ $commentFilter === 'resolved' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:text-emerald-300' }}"
+                >
+                    {{ __('demo.filter_resolved') }} ({{ $counts['resolved'] }})
+                </button>
+            </div>
+
+            @if($counts['all'] > 0)
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs text-zinc-500 dark:text-zinc-400">{{ __('demo.export_markers_label') }}:</span>
+                    <a
+                        href="{{ route('demos.markers', ['demo' => $form->demo_id, 'format' => 'premiere', 'include_resolved' => $exportIncludeResolved]) }}"
+                        class="inline-flex items-center rounded-md border border-zinc-300 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200"
+                        title="{{ __('demo.export_premiere_hint') }}"
+                    >
+                        Premiere CSV
+                    </a>
+                    <a
+                        href="{{ route('demos.markers', ['demo' => $form->demo_id, 'format' => 'davinci', 'include_resolved' => $exportIncludeResolved]) }}"
+                        class="inline-flex items-center rounded-md border border-zinc-300 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-200"
+                        title="{{ __('demo.export_davinci_hint') }}"
+                    >
+                        DaVinci EDL
+                    </a>
+                </div>
+            @endif
+        </div>
+
         <div class="inline-block min-w-full py-2 align-middle">
             <table class="w-full divide-y divide-gray-300">
                 <thead>
                 <tr>
+                    <th scope="col" class="py-3 pl-3 pr-2 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
+                        {{ __('demo.status') }}
+                    </th>
                     <th scope="col" class="py-3 pl-4 pr-3 text-left text-xs font-semibold uppercase tracking-wide text-gray-500">
                         {{ __('demo.comment') }}
                     </th>
@@ -263,8 +317,30 @@
                 </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200 bg-white">
-                @foreach ($comments as $comment)
-                    <tr class="even:bg-gray-50" wire:key="{{ $comment->id }}">
+                @forelse ($comments as $comment)
+                    @php
+                        $isResolved = $comment->isResolved();
+                        $canResolve = $this->canResolveComment($comment);
+                    @endphp
+                    <tr class="even:bg-gray-50 {{ $isResolved ? 'opacity-70' : '' }}" wire:key="comment-{{ $comment->id }}">
+                        <td class="whitespace-nowrap py-4 pl-3 pr-2 text-xs">
+                            @if($canResolve)
+                                <button
+                                    type="button"
+                                    wire:click="toggleCommentResolved({{ $comment->id }})"
+                                    class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition {{ $isResolved ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-zinc-100 text-zinc-700 hover:bg-amber-100 hover:text-amber-900' }}"
+                                    title="{{ $isResolved ? __('demo.mark_unresolved') : __('demo.mark_resolved') }}"
+                                >
+                                    <span>{{ $isResolved ? '✓' : '○' }}</span>
+                                    <span>{{ $isResolved ? __('demo.status_resolved') : __('demo.status_unresolved') }}</span>
+                                </button>
+                            @else
+                                <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold {{ $isResolved ? 'bg-emerald-100 text-emerald-800' : 'bg-zinc-100 text-zinc-600' }}">
+                                    <span>{{ $isResolved ? '✓' : '○' }}</span>
+                                    <span>{{ $isResolved ? __('demo.status_resolved') : __('demo.status_unresolved') }}</span>
+                                </span>
+                            @endif
+                        </td>
                         <td class="whitespace-normal break-words px-3 py-4 text-sm text-gray-700">
                             @if($comment->formattedTimestamp() !== null)
                                 <button
@@ -275,7 +351,14 @@
                                     &#9654; {{ $comment->formattedTimestamp() }}
                                 </button>
                             @endif
-                            {!! nl2br(e($comment->comment)) !!}
+                            <span class="{{ $isResolved ? 'line-through text-gray-400' : '' }}">
+                                {!! nl2br(e($comment->comment)) !!}
+                            </span>
+                            @if($isResolved && $comment->resolvedBy)
+                                <span class="mt-1 block text-xs text-emerald-700">
+                                    {{ __('demo.resolved_by', ['name' => $comment->resolvedBy->name]) }}
+                                </span>
+                            @endif
                         </td>
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $comment->user?->name }}</td>
                         <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">{{ $comment->created_at->diffForHumans() }}</td>
@@ -292,7 +375,13 @@
                             @endif
                         </td>
                     </tr>
-                @endforeach
+                @empty
+                    <tr>
+                        <td colspan="5" class="px-4 py-6 text-center text-sm text-gray-400">
+                            {{ __('demo.no_comments_match') }}
+                        </td>
+                    </tr>
+                @endforelse
                 </tbody>
             </table>
         </div>

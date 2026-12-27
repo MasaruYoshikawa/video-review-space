@@ -96,6 +96,7 @@ Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function() {
     Route::get('/inquiry', \App\Livewire\Inquiry\Index::class)->name('inquiry.index');
     Route::get('/cuts/{demo}/play', [DemoController::class, 'play'])->name('demos.play');
     Route::get('/cuts/{demo}/thumbnail', [DemoController::class, 'thumbnail'])->name('demos.thumbnail');
+    Route::get('/cuts/{demo}/markers', [DemoController::class, 'exportMarkers'])->name('demos.markers');
     Route::post('/project/{song}/cuts/presign', [VideoUploadController::class, 'presign'])->name('demos.presign');
     Route::post('/project/{song}/cuts/chunk', [VideoUploadController::class, 'chunk'])->name('demos.chunk');
     Route::post('/project/{song}/cuts/complete', [VideoUploadController::class, 'complete'])->name('demos.complete');
