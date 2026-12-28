@@ -2,7 +2,7 @@
     $seoTitle = $pageTitle ?? __('header.title');
     $seoDescription = $pageDescription ?? __('welcome.meta_description');
     $seoCanonical = $canonicalUrl ?? url()->current();
-    $seoImage = $ogImage ?? asset('images/cut-review-preview.png');
+    $seoImage = $ogImage ?? (asset('images/cut-review-preview.png') . '?v=2');
     $seoRobots = $robots ?? 'index, follow';
     $seoLocale = app()->getLocale() === 'ja' ? 'ja_JP' : 'en_US';
 @endphp

@@ -20,7 +20,7 @@
         'operatingSystem' => 'Web',
         'inLanguage' => ['ja', 'en'],
         'description' => __('welcome.meta_description'),
-        'image' => asset('images/cut-review-preview.png'),
+        'image' => asset('images/cut-review-preview.png') . '?v=2',
         'featureList' => [
           __('welcome.function1_title'),
           __('welcome.function2_title'),
@@ -163,10 +163,10 @@
 
         </div>
         <!--Right Col-->
-        <div class="w-full md:w-6/12 py-6 flex justify-center">
-          <a href="{{ asset('images/cut-review-preview.png') }}" target="_blank" rel="noopener" class="block w-full max-w-xl overflow-hidden rounded-xl shadow-2xl ring-1 ring-black/10 z-50">
+        <div class="w-full md:w-6/12 py-4 flex justify-center">
+          <a href="{{ asset('images/cut-review-preview.png') }}?v=2" target="_blank" rel="noopener" class="block w-full max-w-md lg:max-w-lg overflow-hidden rounded-xl shadow-2xl ring-1 ring-black/10 z-50">
             <img
-              src="{{ asset('images/cut-review-preview.png') }}"
+              src="{{ asset('images/cut-review-preview.png') }}?v=2"
               alt="{{ __('welcome.previewAlt') }}"
               class="w-full h-auto block"
             />
