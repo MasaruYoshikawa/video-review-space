@@ -14,16 +14,53 @@
         '@context' => 'https://schema.org',
         '@type' => 'SoftwareApplication',
         'name' => 'VideoReviewSpace',
+        'alternateName' => ['ビデオレビュースペース', '動画編集共有サービス VideoReviewSpace'],
         'url' => route('home'),
         'applicationCategory' => 'MultimediaApplication',
         'operatingSystem' => 'Web',
         'inLanguage' => ['ja', 'en'],
         'description' => __('welcome.meta_description'),
         'image' => asset('images/cut-review-preview.png'),
+        'featureList' => [
+          __('welcome.function1_title'),
+          __('welcome.function2_title'),
+          __('welcome.function3_title'),
+          __('welcome.function4_title'),
+          __('welcome.function5_title'),
+          __('welcome.function6_title'),
+        ],
         'offers' => [
           '@type' => 'Offer',
           'price' => '0',
           'priceCurrency' => 'JPY',
+        ],
+      ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+    </script>
+    <script type="application/ld+json">
+      {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => [
+          [
+            '@type' => 'Question',
+            'name' => __('welcome.faq1_q'),
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => __('welcome.faq1_a')],
+          ],
+          [
+            '@type' => 'Question',
+            'name' => __('welcome.faq2_q'),
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => __('welcome.faq2_a')],
+          ],
+          [
+            '@type' => 'Question',
+            'name' => __('welcome.faq3_q'),
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => __('welcome.faq3_a')],
+          ],
+          [
+            '@type' => 'Question',
+            'name' => __('welcome.faq4_q'),
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => __('welcome.faq4_a')],
+          ],
         ],
       ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
     </script>
@@ -104,8 +141,8 @@
             {{ __('welcome.mainSuffix') }}
             </p>
 
-            <div class="w-full flex-grow lg:flex lg:items-center lg:w-auto hidden mt-2 lg:mt-0 bg-white lg:bg-transparent text-black p-4 lg:p-0 z-20">
-                <button class="mx-auto lg:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full my-6 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
+            <div class="w-full flex items-center justify-center md:justify-start mt-2 z-20">
+                <button class="mx-auto md:mx-0 hover:underline bg-white text-gray-800 font-bold rounded-full my-4 py-4 px-8 shadow-lg focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
                     @if (Route::has('login'))
                         <nav class="flex items-center justify-end gap-4">
                             @auth
@@ -130,7 +167,7 @@
           <a href="{{ asset('images/cut-review-preview.png') }}" target="_blank" rel="noopener" class="block w-full max-w-xl overflow-hidden rounded-xl shadow-2xl ring-1 ring-black/10 z-50">
             <img
               src="{{ asset('images/cut-review-preview.png') }}"
-              alt="VideoReviewSpace 動画レビュー画面の全体プレビュー"
+              alt="{{ __('welcome.previewAlt') }}"
               class="w-full h-auto block"
             />
           </a>
@@ -219,6 +256,26 @@
               <p>{{ __('welcome.function4_desc2') }}</p>
             </div>
           </div>
+
+          <div class="rounded-xl border border-gray-200 bg-gray-50/70 p-6 shadow-sm">
+            <h3 class="text-2xl text-gray-800 font-bold leading-snug mb-4">
+              {{ __('welcome.function5_title') }}
+            </h3>
+            <div class="space-y-3 text-gray-600">
+              <p>{{ __('welcome.function5_desc1') }}</p>
+              <p>{{ __('welcome.function5_desc2') }}</p>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-gray-200 bg-gray-50/70 p-6 shadow-sm">
+            <h3 class="text-2xl text-gray-800 font-bold leading-snug mb-4">
+              {{ __('welcome.function6_title') }}
+            </h3>
+            <div class="space-y-3 text-gray-600">
+              <p>{{ __('welcome.function6_desc1') }}</p>
+              <p>{{ __('welcome.function6_desc2') }}</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -293,6 +350,30 @@
           </div>
         </div>
     </div>
+    </section>
+
+    <section class="bg-slate-50 border-b py-12">
+      <div class="container max-w-4xl mx-auto px-4">
+        <h2 class="w-full my-2 text-3xl sm:text-4xl font-bold leading-tight text-center text-gray-800">
+          {{ __('welcome.faq_title') }}
+        </h2>
+        <div class="w-full mb-8">
+          <div class="h-1 mx-auto gradient w-48 opacity-25 my-0 py-0 rounded-t"></div>
+        </div>
+        <div class="space-y-4">
+          @foreach ([1, 2, 3, 4] as $faqIdx)
+            <details class="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm" @if($faqIdx === 1) open @endif>
+              <summary class="flex cursor-pointer items-center justify-between gap-4 font-bold text-gray-900 text-base sm:text-lg list-none">
+                <span>Q. {{ __('welcome.faq' . $faqIdx . '_q') }}</span>
+                <span class="shrink-0 text-pink-600 transition-transform duration-200 group-open:rotate-45 text-xl font-bold">+</span>
+              </summary>
+              <p class="mt-3 pt-3 border-t border-gray-100 text-gray-700 leading-relaxed text-sm sm:text-base">
+                {{ __('welcome.faq' . $faqIdx . '_a') }}
+              </p>
+            </details>
+          @endforeach
+        </div>
+      </div>
     </section>
 
     {{-- <section class="bg-gray-100 py-8">
