@@ -32,6 +32,7 @@
                 <p class="mt-1 text-sm text-gray-500 dark:text-zinc-400">How to share cuts, draw on-video annotations, export Premiere/DaVinci markers, run AI video reviews, compare versions A/B, and manage release schedules</p>
             </div>
             <div class="flex items-center gap-4 text-sm">
+                <a href="{{ route('changeToJA', ['back' => 1]) }}" rel="nofollow" class="rounded-full border border-gray-300 dark:border-zinc-600 px-3 py-1 text-xs font-semibold text-gray-700 dark:text-zinc-200 hover:bg-gray-100 dark:hover:bg-zinc-800">日本語</a>
                 <a href="/changeToEN" class="font-medium text-blue-600 dark:text-blue-400 hover:underline">Top Page</a>
                 <a href="{{ route('dashboard') }}" class="font-medium text-blue-600 dark:text-blue-400 hover:underline">Dashboard</a>
             </div>

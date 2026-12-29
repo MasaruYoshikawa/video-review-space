@@ -149,15 +149,23 @@ Route::get('/adminuserlist', function(){
     return view('livewire.admin.userList', compact('users'));
 })->name('admin')->middleware(['auth', 'verified', 'tns', AdminAccessible::class]);
 
-Route::get('/changeToEN', function() {
+Route::get('/changeToEN', function (\Illuminate\Http\Request $request) {
     App::setLocale('en');
     Session::put('applocale', 'en');
+    if ($request->boolean('back')) {
+        return redirect()->back(fallback: route('home'));
+    }
+
     return redirect()->route('home');
 })->name('changeToEN');
 
-Route::get('/changeToJA', function() {
+Route::get('/changeToJA', function (\Illuminate\Http\Request $request) {
     App::setLocale('ja');
     Session::put('applocale', 'ja');
+    if ($request->boolean('back')) {
+        return redirect()->back(fallback: route('home'));
+    }
+
     return redirect()->route('home');
 })->name('changeToJA');
 

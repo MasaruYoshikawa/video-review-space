@@ -135,7 +135,11 @@
                 {{ __('welcome.bodyHead') }}
           </a>
         </div>
-        <div class="block lg:hidden pr-4">
+        <div class="flex items-center gap-2 lg:hidden pr-4">
+          <div class="inline-flex items-center rounded-full bg-white/90 p-0.5 text-xs font-bold shadow-sm">
+            <a href="{{ route('changeToJA') }}" class="rounded-full px-2.5 py-1 {{ app()->getLocale() === 'ja' ? 'bg-pink-600 text-white' : 'text-gray-700 hover:text-pink-700' }}" rel="nofollow">日本語</a>
+            <a href="{{ route('changeToEN') }}" class="rounded-full px-2.5 py-1 {{ app()->getLocale() === 'en' ? 'bg-pink-600 text-white' : 'text-gray-700 hover:text-pink-700' }}" rel="nofollow">EN</a>
+          </div>
           <button id="nav-toggle" class="flex items-center p-1 text-pink-800 hover:text-gray-900 focus:outline-none focus:shadow-outline transform transition hover:scale-105 duration-300 ease-in-out">
             <svg class="fill-current h-6 w-6" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
               <title>Menu</title>
@@ -144,11 +148,17 @@
           </button>
         </div>
         <div class="w-full flex-grow lg:flex lg:items-center lg:w-auto hidden mt-2 lg:mt-0 bg-white lg:bg-transparent text-black p-4 lg:p-0 z-20" id="nav-content">
-          <ul class="list-reset lg:flex justify-end flex-1 items-center">
-            <li class="mr-3">
-                <a href="/instruction" target="_blank" class="text-sm/6 font-semibold text-gray-900">
+          <ul class="list-reset lg:flex justify-end flex-1 items-center gap-4">
+            <li>
+                <a href="/instruction" target="_blank" class="text-sm/6 font-semibold text-gray-900 hover:underline">
                 {{ __('welcome.howToUse') }}
                 </a>
+            </li>
+            <li class="hidden lg:block mr-3">
+              <div class="inline-flex items-center rounded-full bg-white/90 p-0.5 text-xs font-bold shadow-sm ring-1 ring-black/5">
+                <a href="{{ route('changeToJA') }}" class="rounded-full px-3 py-1 transition {{ app()->getLocale() === 'ja' ? 'bg-pink-600 text-white' : 'text-gray-700 hover:text-pink-700' }}" rel="nofollow">日本語</a>
+                <a href="{{ route('changeToEN') }}" class="rounded-full px-3 py-1 transition {{ app()->getLocale() === 'en' ? 'bg-pink-600 text-white' : 'text-gray-700 hover:text-pink-700' }}" rel="nofollow">EN</a>
+              </div>
             </li>
           </ul>
           <button

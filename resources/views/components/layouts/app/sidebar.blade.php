@@ -36,9 +36,14 @@
                 @endif
                 <flux:navlist.item icon="folder-git-2" :href="route('inquiry.index')" :current="request()->routeIs('inquiry.index')" wire:navigate>{{ __('sidebar.inquiry') }}</flux:navlist.item>
                 <flux:navlist.item icon="book-open-text" :href="route('instruction')" target="_blank">
-                {{ __('sidebar.instruction') }}
-            </flux:navlist.item>
-        </flux:navlist>
+                    {{ __('sidebar.instruction') }}
+                </flux:navlist.item>
+            </flux:navlist>
+
+            <div class="flex items-center gap-1 px-2 pt-1">
+                <a href="{{ route('changeToJA', ['back' => 1]) }}" class="flex-1 text-center rounded-md px-2 py-1 text-xs font-medium border transition {{ app()->getLocale() === 'ja' ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-white dark:text-zinc-900 dark:border-white' : 'bg-white text-zinc-600 border-zinc-200 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700' }}" rel="nofollow">日本語</a>
+                <a href="{{ route('changeToEN', ['back' => 1]) }}" class="flex-1 text-center rounded-md px-2 py-1 text-xs font-medium border transition {{ app()->getLocale() === 'en' ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-white dark:text-zinc-900 dark:border-white' : 'bg-white text-zinc-600 border-zinc-200 hover:bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700' }}" rel="nofollow">English</a>
+            </div>
 
             <!-- Desktop User Menu -->
             <flux:dropdown position="bottom" align="start">

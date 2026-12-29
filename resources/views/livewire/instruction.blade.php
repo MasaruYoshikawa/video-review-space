@@ -32,6 +32,7 @@
                 <p class="mt-1 text-sm text-gray-500 dark:text-zinc-400">動画編集の共有・映像への直接描画・Premiere/DaVinciマーカー出力・AI動画レビュー・スケジュール管理まで</p>
             </div>
             <div class="flex items-center gap-4 text-sm">
+                <a href="{{ route('changeToEN', ['back' => 1]) }}" rel="nofollow" class="rounded-full border border-gray-300 dark:border-zinc-600 px-3 py-1 text-xs font-semibold text-gray-700 dark:text-zinc-200 hover:bg-gray-100 dark:hover:bg-zinc-800">English</a>
                 <a href="/" class="font-medium text-blue-600 dark:text-blue-400 hover:underline">トップページ</a>
                 <a href="{{ route('dashboard') }}" class="font-medium text-blue-600 dark:text-blue-400 hover:underline">ダッシュボード</a>
             </div>

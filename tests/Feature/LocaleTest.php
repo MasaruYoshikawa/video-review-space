@@ -10,6 +10,16 @@ test('locale switch routes redirect to home and persist session locale', functio
     $this->get('/changeToJA')
         ->assertRedirect(route('home'))
         ->assertSessionHas('applocale', 'ja');
+
+    $this->from(route('instruction'))
+        ->get('/changeToEN?back=1')
+        ->assertRedirect(route('instruction'))
+        ->assertSessionHas('applocale', 'en');
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee(route('changeToEN'))
+        ->assertSee(route('changeToJA'));
 });
 
 test('setlocale defaults to app locale without geoip lookup and respects session locale', function () {
