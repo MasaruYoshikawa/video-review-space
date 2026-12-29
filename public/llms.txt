@@ -1,0 +1,34 @@
+# VideoReviewSpace
+
+> VideoReviewSpace is a free, browser-based video editing review and sharing service (動画編集共有サービス / 動画レビューツール) built in Japan for YouTube creators, freelance video editors, and clients/reviewers. Full Japanese and English UI.
+
+## Overview
+- **Official Website:** https://video-review-space.jp
+- **User Guide:** https://video-review-space.jp/instruction
+- **Pricing:** Currently 100% free (¥0 / $0, no credit card required for editors or clients)
+- **Languages:** Japanese (日本語) & English
+- **Supported Editors:** Editor-agnostic — works with videos exported from Adobe Premiere Pro, DaVinci Resolve, Final Cut Pro, CapCut, After Effects, Clipchamp, or any editor outputting MP4, MOV, WebM, MKV, or M4V (up to 2 GB per cut).
+
+## Key Features
+- **Private Cut Sharing & Version Management:** Organize rough cuts, sponsor checks, and final masters under one project, pin the approved Main Cut, and stream privately via signed URLs.
+- **On-Video Drawing Annotations (映像への直接描画):** Pause on any frame and draw arrows, rectangles, circles, or freehand notes directly on top of the video; saved with the timestamp and replayed in exact position on click.
+- **Timecoded Comments & Resolve Workflow (修正済み管理):** Clickable `@ mm:ss` comments with keyboard shortcuts (`J`/`K`/`L`, `,`/`.` frame stepping), `Unresolved` / `Resolved` status checkboxes, and status filters to prevent missed client revisions.
+- **A/B Video Cut Comparison (2動画同時再生・切替比較):** Compare any two cuts side-by-side in sync or toggle A ↔ B instantly at the exact timestamp.
+- **NLE Marker Export (編集ソフト用マーカー出力):** One-click export of timecoded comments as Adobe Premiere Pro CSV (UTF-8 BOM) or DaVinci Resolve EDL (CMX 3600 with red/green status colors).
+- **AI Video Review (Gemini AI動画レビュー):** Asynchronous Gemini AI analysis of both video and audio producing an overall score, strengths, and chronological timestamped improvement suggestions with one-click quote-to-comment.
+- **Role-Based Team & Client Invitations:** Separate Creator/Editor teams (upload/manage) and Reviewer/Client teams (view/comment only); supports inviting unregistered email addresses with automatic team join upon sign-up.
+- **Production & Release Schedule Calendar:** Interactive FullCalendar view for filming days, review deadlines, and YouTube publish dates, plus one-click bulk team email notifications.
+
+## Comparison vs. Alternatives
+- **vs. Google Drive / GigaFile / LINE:** Keeps streaming, exact-timestamp feedback, on-video markup, version comparison, and resolve tracking in one workspace instead of scattered chat threads and separate file links.
+- **vs. Frame.io / Vimeo Review:** Currently completely free with native Japanese-first UX, built-in Gemini AI video review, and integrated release schedule calendar.
+- **vs. Microsoft Clipchamp:** Editor-agnostic (no Microsoft 365 Work/School lock-in), supports on-video drawing, A/B cut comparison, comment resolve tracking, and Premiere Pro CSV / DaVinci Resolve EDL marker export.
+
+## Official Links & Demo Videos
+- [Homepage](https://video-review-space.jp/)
+- [User Guide / 操作ガイド](https://video-review-space.jp/instruction)
+- [YouTube Channel (@VideoReviewSpace)](https://www.youtube.com/@VideoReviewSpace)
+- [Full Walkthrough Video (Japanese)](https://youtu.be/_LFPtfG40JA)
+- [New Features Video: On-Video Drawing, AI Review & NLE Markers (Japanese)](https://www.youtube.com/watch?v=e165EWS3-hw)
+- [X (Twitter) Developer Account](https://x.com/hub_demo)
+- [GitHub Repository](https://github.com/MasaruYoshikawa/video-review-space)

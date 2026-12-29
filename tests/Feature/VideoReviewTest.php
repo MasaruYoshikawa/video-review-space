@@ -354,6 +354,9 @@ test('instruction page renders updated video workflow guide in japanese and engl
         ->assertOk()
         ->assertSee('VideoReviewSpace 基本的な操作ガイド')
         ->assertSee('動画バージョン比較')
+        ->assertSee('映像への直接描画')
+        ->assertSee('Premiere Pro')
+        ->assertSee('Gemini AI動画レビュー')
         ->assertDontSee('<img', false);
 
     $this->withSession(['applocale' => 'en'])
@@ -361,19 +364,25 @@ test('instruction page renders updated video workflow guide in japanese and engl
         ->assertOk()
         ->assertSee('VideoReviewSpace User Guide')
         ->assertSee('A/B Video Cut Compare')
+        ->assertSee('On-Video Drawing Annotations')
+        ->assertSee('Gemini AI Video Review')
         ->assertDontSee('<img', false);
 });
 
 test('home page renders VideoReviewSpace features without legacy demo-hub images', function () {
     expect(file_exists(public_path('images/cut-review-preview.png')))->toBeTrue();
+    expect(file_exists(public_path('llms.txt')))->toBeTrue();
 
     $this->withSession(['applocale' => 'ja'])
         ->get(route('home'))
         ->assertOk()
         ->assertSee('VideoReviewSpace')
         ->assertSee('動画編集共有サービス')
+        ->assertSee('他の共有方法との比較')
         ->assertSee('AI動画レビュー')
         ->assertSee('FAQPage')
+        ->assertSee('VideoObject')
+        ->assertSee('https://www.youtube.com/@VideoReviewSpace')
         ->assertSee('国産')
         ->assertSee('完全無料')
         ->assertSee('images/cut-review-preview.png')

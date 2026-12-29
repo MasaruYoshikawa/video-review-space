@@ -21,6 +21,21 @@
         'inLanguage' => ['ja', 'en'],
         'description' => __('welcome.meta_description'),
         'image' => asset('images/cut-review-preview.png') . '?v=2',
+        'sameAs' => [
+          'https://www.youtube.com/@VideoReviewSpace',
+          'https://x.com/hub_demo',
+          'https://github.com/MasaruYoshikawa/video-review-space',
+        ],
+        'publisher' => [
+          '@type' => 'Organization',
+          'name' => 'Shiro Brave',
+          'url' => route('home'),
+          'sameAs' => [
+            'https://www.youtube.com/@VideoReviewSpace',
+            'https://x.com/hub_demo',
+            'https://github.com/MasaruYoshikawa/video-review-space',
+          ],
+        ],
         'featureList' => [
           __('welcome.function1_title'),
           __('welcome.function2_title'),
@@ -33,6 +48,35 @@
           '@type' => 'Offer',
           'price' => '0',
           'priceCurrency' => 'JPY',
+        ],
+      ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+    </script>
+    <script type="application/ld+json">
+      {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'ItemList',
+        'name' => 'VideoReviewSpace Official Demo Videos',
+        'itemListElement' => [
+          [
+            '@type' => 'VideoObject',
+            'position' => 1,
+            'name' => 'VideoReviewSpace 使い方・全体紹介動画（無料動画編集共有サービス）',
+            'description' => 'YouTubeクリエイター・動画編集者向けの無料動画レビュー・共有サービス「VideoReviewSpace」の基本的な使い方紹介動画。',
+            'thumbnailUrl' => 'https://i.ytimg.com/vi/_LFPtfG40JA/hqdefault.jpg',
+            'uploadDate' => '2026-12-26',
+            'embedUrl' => 'https://www.youtube.com/embed/_LFPtfG40JA',
+            'contentUrl' => 'https://youtu.be/_LFPtfG40JA',
+          ],
+          [
+            '@type' => 'VideoObject',
+            'position' => 2,
+            'name' => 'VideoReviewSpace 新機能紹介（映像への直接描画・AI動画レビュー・Premiere/DaVinciマーカー出力）',
+            'description' => '映像への直接描画、コメント修正済み管理、Premiere Pro CSV / DaVinci Resolve EDLマーカー書き出し、Gemini AI動画レビューの使い方を2分で紹介。',
+            'thumbnailUrl' => 'https://i.ytimg.com/vi/e165EWS3-hw/hqdefault.jpg',
+            'uploadDate' => '2026-12-28',
+            'embedUrl' => 'https://www.youtube.com/embed/e165EWS3-hw',
+            'contentUrl' => 'https://www.youtube.com/watch?v=e165EWS3-hw',
+          ],
         ],
       ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
     </script>
@@ -352,6 +396,42 @@
     </div>
     </section>
 
+    <section class="bg-white border-b py-12">
+      <div class="container max-w-5xl mx-auto px-4">
+        <h2 class="w-full my-2 text-3xl sm:text-4xl font-bold leading-tight text-center text-gray-800">
+          {{ __('welcome.compare_title') }}
+        </h2>
+        <div class="w-full mb-4">
+          <div class="h-1 mx-auto gradient w-48 opacity-25 my-0 py-0 rounded-t"></div>
+        </div>
+        <p class="text-center text-gray-600 text-sm sm:text-base mb-8">
+          {{ __('welcome.compare_subtitle') }}
+        </p>
+        <div class="overflow-x-auto rounded-xl border border-gray-200 shadow-sm">
+          <table class="w-full text-left border-collapse bg-white text-sm sm:text-base">
+            <thead>
+              <tr class="border-b border-gray-200 bg-gray-50 text-gray-700">
+                <th class="py-3.5 px-4 font-bold">{{ __('welcome.compare_col_feature') }}</th>
+                <th class="py-3.5 px-4 font-bold text-pink-700 bg-pink-50/70">{{ __('welcome.compare_col_vrs') }}</th>
+                <th class="py-3.5 px-4 font-bold">{{ __('welcome.compare_col_drive') }}</th>
+                <th class="py-3.5 px-4 font-bold">{{ __('welcome.compare_col_overseas') }}</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 text-gray-700">
+              @foreach (range(1, 8) as $rowIdx)
+                <tr class="hover:bg-gray-50/60">
+                  <th scope="row" class="py-3.5 px-4 font-semibold text-gray-900">{{ __('welcome.compare_row' . $rowIdx . '_label') }}</th>
+                  <td class="py-3.5 px-4 font-semibold text-pink-800 bg-pink-50/40">{{ __('welcome.compare_row' . $rowIdx . '_vrs') }}</td>
+                  <td class="py-3.5 px-4 text-gray-600">{{ __('welcome.compare_row' . $rowIdx . '_drive') }}</td>
+                  <td class="py-3.5 px-4 text-gray-600">{{ __('welcome.compare_row' . $rowIdx . '_overseas') }}</td>
+                </tr>
+              @endforeach
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section class="bg-slate-50 border-b py-12">
       <div class="container max-w-4xl mx-auto px-4">
         <h2 class="w-full my-2 text-3xl sm:text-4xl font-bold leading-tight text-center text-gray-800">
@@ -584,7 +664,12 @@
                 <a href="#" class="no-underline hover:underline text-gray-800 hover:text-pink-500">About Us</a>
               </li> --}}
               <li class="mt-2 inline-block mr-2 md:block md:mr-0">
-                <a href="https://x.com/hub_demo" class="no-underline hover:underline text-gray-800 hover:text-pink-500" target="_blank">
+                <a href="https://www.youtube.com/@VideoReviewSpace" class="no-underline hover:underline text-gray-800 hover:text-pink-500" target="_blank" rel="noopener">
+                    YouTube
+                </a>
+              </li>
+              <li class="mt-2 inline-block mr-2 md:block md:mr-0">
+                <a href="https://x.com/hub_demo" class="no-underline hover:underline text-gray-800 hover:text-pink-500" target="_blank" rel="noopener">
                     {{ __('welcome.twitter') }}
                 </a>
               </li>
