@@ -150,6 +150,11 @@
         <div class="w-full flex-grow lg:flex lg:items-center lg:w-auto hidden mt-2 lg:mt-0 bg-white lg:bg-transparent text-black p-4 lg:p-0 z-20" id="nav-content">
           <ul class="list-reset lg:flex justify-end flex-1 items-center gap-4">
             <li>
+                <a href="{{ route('blog.index') }}" class="text-sm/6 font-semibold text-gray-900 hover:underline">
+                {{ app()->getLocale() === 'ja' ? 'ブログ' : 'Blog' }}
+                </a>
+            </li>
+            <li>
                 <a href="/instruction" target="_blank" class="text-sm/6 font-semibold text-gray-900 hover:underline">
                 {{ __('welcome.howToUse') }}
                 </a>
@@ -642,6 +647,11 @@
           <div class="flex-1">
             {{-- <p class="uppercase text-gray-500 md:mb-6">規約</p> --}}
             <ul class="list-reset mb-6">
+              <li class="mt-2 inline-block mr-2 md:block md:mr-0">
+                <a href="{{ route('blog.index') }}" class="no-underline hover:underline text-gray-800 hover:text-pink-500">
+                    {{ app()->getLocale() === 'ja' ? 'ブログ' : 'Blog' }}
+                </a>
+              </li>
               <li class="mt-2 inline-block mr-2 md:block md:mr-0">
                 <a href="{{route('tns.show')}}" class="no-underline hover:underline text-gray-800 hover:text-pink-500" target="_blank">
                     {{ __('welcome.termsAndService') }}

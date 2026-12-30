@@ -3,6 +3,7 @@
     $seoDescription = $pageDescription ?? __('welcome.meta_description');
     $seoCanonical = $canonicalUrl ?? url()->current();
     $seoImage = $ogImage ?? (asset('images/cut-review-preview.png') . '?v=2');
+    $seoOgType = $ogType ?? 'website';
     $seoRobots = $robots ?? 'index, follow';
     $seoLocale = app()->getLocale() === 'ja' ? 'ja_JP' : 'en_US';
 @endphp
@@ -15,7 +16,7 @@
 <meta name="robots" content="{{ $seoRobots }}" />
 <link rel="canonical" href="{{ $seoCanonical }}" />
 
-<meta property="og:type" content="website" />
+<meta property="og:type" content="{{ $seoOgType }}" />
 <meta property="og:site_name" content="{{ config('app.name', 'VideoReviewSpace') }}" />
 <meta property="og:locale" content="{{ $seoLocale }}" />
 <meta property="og:title" content="{{ $seoTitle }}" />

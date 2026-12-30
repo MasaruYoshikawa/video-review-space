@@ -11,7 +11,9 @@ use Illuminate\Support\Facades\Mail;
 use App\Http\Middleware\SongReadable;
 use App\Livewire\Settings\Appearance;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\DemoController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\TnsController;
 use App\Http\Middleware\SongAccessible;
 use Illuminate\Support\Facades\Session;
@@ -101,6 +103,10 @@ Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function() {
     Route::post('/project/{song}/cuts/chunk', [VideoUploadController::class, 'chunk'])->name('demos.chunk');
     Route::post('/project/{song}/cuts/complete', [VideoUploadController::class, 'complete'])->name('demos.complete');
 });
+
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index')->middleware('setlocale');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show')->middleware('setlocale');
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 Route::get('/tnsshow', [TnsController::class, 'show'])->name('tns.show');
 
