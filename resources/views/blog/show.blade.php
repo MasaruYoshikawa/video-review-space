@@ -129,6 +129,7 @@
           [&_table]:w-full [&_table]:border-collapse [&_table]:my-6 [&_table]:text-sm [&_table]:overflow-x-auto [&_table]:block sm:[&_table]:table
           [&_th]:bg-gray-100 [&_th]:border [&_th]:border-gray-200 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-bold [&_th]:text-gray-900
           [&_td]:border [&_td]:border-gray-200 [&_td]:px-3 [&_td]:py-2 [&_td]:align-top
+          [&_tbody_tr:last-child]:bg-pink-50/70 [&_tbody_tr:last-child_td]:border-pink-200 [&_tbody_tr:last-child_td]:text-pink-900 [&_tbody_tr:last-child_td]:font-semibold [&_tbody_tr:last-child_td:first-child]:text-[15px] [&_tbody_tr:last-child_td:first-child]:font-bold
           [&_hr]:border-gray-200 [&_hr]:my-8">
           {!! $post['html'] !!}
         </div>
