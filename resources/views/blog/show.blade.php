@@ -138,7 +138,7 @@
       <section class="mt-10 rounded-2xl bg-gradient-to-r from-[#d53369] to-[#daae51] p-8 sm:p-10 text-white text-center shadow-md">
         <h2 class="text-2xl sm:text-3xl font-bold mb-3">動画編集の共有・修正レビューを無料で始めよう</h2>
         <p class="text-white/90 text-sm sm:text-base max-w-2xl mx-auto mb-6 leading-relaxed">
-          Premiere Pro・DaVinci Resolve・CapCutなど編集ソフト不問。映像への直接描画、修正済み管理、A/B動画比較、マーカー出力、AI動画レビューをブラウザだけで完結できます。
+          Premiere Pro・DaVinci Resolve・CapCutなど編集ソフト対応。映像への直接描画、修正済み管理、A/B動画比較、マーカー出力、AI動画レビューをブラウザだけで完結できます。
         </p>
         <a href="{{ route('home') }}" class="inline-block rounded-full bg-white text-gray-900 font-bold px-8 py-3.5 shadow hover:bg-gray-50 transition">
           無料で使ってみる
