@@ -653,6 +653,11 @@
                 </a>
               </li>
               <li class="mt-2 inline-block mr-2 md:block md:mr-0">
+                <a href="{{ route('about') }}" class="no-underline hover:underline text-gray-800 hover:text-pink-500">
+                    {{ app()->getLocale() === 'ja' ? '運営者情報' : 'About' }}
+                </a>
+              </li>
+              <li class="mt-2 inline-block mr-2 md:block md:mr-0">
                 <a href="{{route('tns.show')}}" class="no-underline hover:underline text-gray-800 hover:text-pink-500" target="_blank">
                     {{ __('welcome.termsAndService') }}
                 </a>

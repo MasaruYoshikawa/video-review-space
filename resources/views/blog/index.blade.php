@@ -104,6 +104,7 @@
         <span>© 2025 Shiro Brave All Rights Reserved.</span>
         <div class="flex items-center gap-5">
           <a href="{{ route('home') }}" class="hover:text-pink-600">ホーム</a>
+          <a href="{{ route('about') }}" class="hover:text-pink-600">運営者情報</a>
           <a href="{{ route('instruction') }}" class="hover:text-pink-600">使い方</a>
           <a href="{{ route('tns.show') }}" class="hover:text-pink-600">ご利用規約</a>
           <a href="{{ route('privacypolicy') }}" class="hover:text-pink-600">プライバシーポリシー</a>

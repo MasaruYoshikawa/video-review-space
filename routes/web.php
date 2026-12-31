@@ -106,6 +106,7 @@ Route::middleware(['auth', 'verified', 'setlocale', 'tns'])->group(function() {
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index')->middleware('setlocale');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show')->middleware('setlocale');
+Route::get('/about', fn () => view('about'))->name('about')->middleware('setlocale');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 Route::get('/tnsshow', [TnsController::class, 'show'])->name('tns.show');

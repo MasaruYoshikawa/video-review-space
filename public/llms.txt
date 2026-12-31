@@ -26,6 +26,8 @@
 
 ## Official Links & Demo Videos
 - [Homepage](https://video-review-space.jp/)
+- [About / 運営者情報](https://video-review-space.jp/about)
+- [Blog / ブログ](https://video-review-space.jp/blog)
 - [User Guide / 操作ガイド](https://video-review-space.jp/instruction)
 - [YouTube Channel (@VideoReviewSpace)](https://www.youtube.com/@VideoReviewSpace)
 - [Full Walkthrough Video (Japanese)](https://youtu.be/_LFPtfG40JA)

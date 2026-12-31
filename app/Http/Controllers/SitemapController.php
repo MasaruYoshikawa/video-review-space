@@ -31,6 +31,12 @@ class SitemapController extends Controller
                 'priority' => '0.8',
             ],
             [
+                'loc' => route('about'),
+                'lastmod' => '2026-12-31',
+                'changefreq' => 'monthly',
+                'priority' => '0.6',
+            ],
+            [
                 'loc' => route('inquiryNoAuth'),
                 'lastmod' => '2026-12-29',
                 'changefreq' => 'monthly',
