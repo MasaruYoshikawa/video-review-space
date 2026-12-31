@@ -57,7 +57,8 @@
                 <li><a href="#step6" class="hover:underline">A/B Video Cut Compare</a></li>
                 <li><a href="#step7" class="hover:underline">Teams, Invitations &amp; Bulk Notifications</a></li>
                 <li><a href="#step8" class="hover:underline">Production &amp; Release Schedule</a></li>
-                <li><a href="#step9" class="hover:underline">Notes on Deleting Projects &amp; Accounts</a></li>
+                <li><a href="#step9" class="hover:underline">Free Service Limits</a></li>
+                <li><a href="#step10" class="hover:underline">Notes on Deleting Projects &amp; Accounts</a></li>
             </ol>
         </nav>
 
@@ -157,8 +158,53 @@
 
         <hr class="border-gray-200 dark:border-zinc-700">
 
-        <section id="step9" class="space-y-3 pb-2">
-            <h2 class="text-xl font-semibold text-gray-900 dark:text-white">9. Notes on Deleting Projects &amp; Accounts</h2>
+        <section id="step9" class="space-y-4">
+            <h2 class="text-xl font-semibold text-gray-900 dark:text-white">9. Free Service Limits</h2>
+            <p class="text-sm sm:text-base text-gray-700 dark:text-zinc-300 leading-relaxed">
+                Because VideoReviewSpace is currently offered completely free of charge, the following limits apply to keep storage, processing, and AI usage sustainable for everyone.
+            </p>
+            <div class="overflow-x-auto rounded-lg border border-gray-200 dark:border-zinc-700">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-zinc-50 dark:bg-zinc-800/70 border-b border-gray-200 dark:border-zinc-700">
+                            <th class="py-2.5 px-4 font-semibold text-gray-900 dark:text-white">Item</th>
+                            <th class="py-2.5 px-4 font-semibold text-gray-900 dark:text-white">Limit</th>
+                            <th class="py-2.5 px-4 font-semibold text-gray-900 dark:text-white">Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-zinc-700 text-gray-700 dark:text-zinc-300">
+                        <tr>
+                            <td class="py-2.5 px-4 font-medium">Max upload file size per cut</td>
+                            <td class="py-2.5 px-4"><strong>Up to 2 GB</strong> (2,048 MB)</td>
+                            <td class="py-2.5 px-4">Maximum size for a single video upload</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-4 font-medium">Max stored cuts per user</td>
+                            <td class="py-2.5 px-4"><strong>Up to 15 cuts</strong></td>
+                            <td class="py-2.5 px-4">Delete unused cuts anytime to free up slots</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-4 font-medium">AI Video Review quota</td>
+                            <td class="py-2.5 px-4"><strong>3 reviews / day</strong> per user</td>
+                            <td class="py-2.5 px-4">Failed runs do not count against your daily quota</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-4 font-medium">AI Video Review max duration</td>
+                            <td class="py-2.5 px-4"><strong>Up to 15 minutes</strong> (900 s)</td>
+                            <td class="py-2.5 px-4">Temporary media copies are deleted automatically after analysis</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-zinc-400">
+                * These limits may be adjusted in the future as capacity and service plans evolve.
+            </p>
+        </section>
+
+        <hr class="border-gray-200 dark:border-zinc-700">
+
+        <section id="step10" class="space-y-3 pb-2">
+            <h2 class="text-xl font-semibold text-gray-900 dark:text-white">10. Notes on Deleting Projects &amp; Accounts</h2>
             <div class="space-y-2 text-gray-700 dark:text-zinc-300 leading-relaxed">
                 <p>1. <strong>Deleting a Project</strong>: Permanently deletes all linked video cuts (originals, proxy files, and thumbnails) and review notes, including cuts or notes added by other team members.</p>
                 <p>2. <strong>Deleting Your Account</strong>: Permanently deletes all projects and teams you created (along with every cut and note inside them), plus any cuts you uploaded to other members' projects.</p>

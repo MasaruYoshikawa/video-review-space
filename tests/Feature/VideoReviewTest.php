@@ -357,6 +357,8 @@ test('instruction page renders updated video workflow guide in japanese and engl
         ->assertSee('映像への直接描画')
         ->assertSee('Premiere Pro')
         ->assertSee('Gemini AI動画レビュー')
+        ->assertSee('無料サービスのご利用上限について')
+        ->assertSee('最大 2 GB')
         ->assertDontSee('<img', false);
 
     $this->withSession(['applocale' => 'en'])
@@ -366,6 +368,8 @@ test('instruction page renders updated video workflow guide in japanese and engl
         ->assertSee('A/B Video Cut Compare')
         ->assertSee('On-Video Drawing Annotations')
         ->assertSee('Gemini AI Video Review')
+        ->assertSee('Free Service Limits')
+        ->assertSee('Up to 2 GB')
         ->assertDontSee('<img', false);
 });
 

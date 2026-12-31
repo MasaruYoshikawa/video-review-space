@@ -57,7 +57,8 @@
                 <li><a href="#step6" class="hover:underline">動画バージョン比較（並列比較・切替比較）</a></li>
                 <li><a href="#step7" class="hover:underline">チーム（グループ）の作成・メンバー招待・メール通知</a></li>
                 <li><a href="#step8" class="hover:underline">公開スケジュールの管理</a></li>
-                <li><a href="#step9" class="hover:underline">プロジェクト・アカウントの削除に関するご注意</a></li>
+                <li><a href="#step9" class="hover:underline">無料サービスのご利用上限について</a></li>
+                <li><a href="#step10" class="hover:underline">プロジェクト・アカウントの削除に関するご注意</a></li>
             </ol>
         </nav>
 
@@ -157,8 +158,53 @@
 
         <hr class="border-gray-200 dark:border-zinc-700">
 
-        <section id="step9" class="space-y-3 pb-2">
-            <h2 class="text-xl font-semibold text-gray-900 dark:text-white">9. プロジェクト・アカウントの削除に関するご注意</h2>
+        <section id="step9" class="space-y-4">
+            <h2 class="text-xl font-semibold text-gray-900 dark:text-white">9. 無料サービスのご利用上限について</h2>
+            <p class="text-sm sm:text-base text-gray-700 dark:text-zinc-300 leading-relaxed">
+                VideoReviewSpaceは現在すべての機能を無料で提供しているため、安定したサーバー運用と公平な利用環境を保つ目的で、以下の上限を設けております。
+            </p>
+            <div class="overflow-x-auto rounded-lg border border-gray-200 dark:border-zinc-700">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-zinc-50 dark:bg-zinc-800/70 border-b border-gray-200 dark:border-zinc-700">
+                            <th class="py-2.5 px-4 font-semibold text-gray-900 dark:text-white">項目</th>
+                            <th class="py-2.5 px-4 font-semibold text-gray-900 dark:text-white">上限</th>
+                            <th class="py-2.5 px-4 font-semibold text-gray-900 dark:text-white">補足</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200 dark:divide-zinc-700 text-gray-700 dark:text-zinc-300">
+                        <tr>
+                            <td class="py-2.5 px-4 font-medium">1回のアップロード最大サイズ</td>
+                            <td class="py-2.5 px-4"><strong>最大 2 GB</strong>（2,048 MB）</td>
+                            <td class="py-2.5 px-4">1カットあたりのファイルサイズ上限</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-4 font-medium">1ユーザーの最大保存カット数</td>
+                            <td class="py-2.5 px-4"><strong>最大 15 本</strong></td>
+                            <td class="py-2.5 px-4">不要なカットを削除すれば新しく追加できます</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-4 font-medium">AI動画レビューの利用回数</td>
+                            <td class="py-2.5 px-4"><strong>1日 3 回まで</strong> / ユーザー</td>
+                            <td class="py-2.5 px-4">エラーで失敗した実行は回数にカウントされません</td>
+                        </tr>
+                        <tr>
+                            <td class="py-2.5 px-4 font-medium">AI動画レビューの対象動画の長さ</td>
+                            <td class="py-2.5 px-4"><strong>最大 15 分</strong>（900 秒）</td>
+                            <td class="py-2.5 px-4">解析用の一時データは完了後に自動削除されます</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-gray-500 dark:text-zinc-400">
+                ※ 上限値は今後の運用状況やプラン設計に応じて変更される場合があります。
+            </p>
+        </section>
+
+        <hr class="border-gray-200 dark:border-zinc-700">
+
+        <section id="step10" class="space-y-3 pb-2">
+            <h2 class="text-xl font-semibold text-gray-900 dark:text-white">10. プロジェクト・アカウントの削除に関するご注意</h2>
             <div class="space-y-2 text-gray-700 dark:text-zinc-300 leading-relaxed">
                 <p>1. <strong>プロジェクトを削除した場合</strong>：紐づいているすべてのカット（元ファイル・プレビュー用動画・サムネイル）およびコメントも完全に削除されます（他のチームメンバーが追加したカットやコメントも含まれます）。</p>
                 <p>2. <strong>アカウントを削除した場合</strong>：ご自身が作成したプロジェクト・グループ内のすべてのカットとコメントに加え、他メンバーのプロジェクトにご自身がアップロードしたカットも削除されます。</p>
