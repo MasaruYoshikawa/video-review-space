@@ -4,14 +4,14 @@ test('blog index lists markdown posts sorted by date', function () {
     $this->get(route('blog.index'))
         ->assertOk()
         ->assertSee('ブログ・お役立ち記事')
-        ->assertSee('【2026年最新】動画編集の共有・レビューツールおすすめ5選！')
+        ->assertSee('【2026年最新】動画編集の共有・レビューツールおすすめ6選！')
         ->assertSee(route('blog.show', ['slug' => 'compare-video-review-tools']));
 });
 
 test('blog show renders markdown post with seo metadata and json-ld schema', function () {
     $this->get(route('blog.show', ['slug' => 'compare-video-review-tools']))
         ->assertOk()
-        ->assertSee('【2026年最新】動画編集の共有・レビューツールおすすめ5選！')
+        ->assertSee('【2026年最新】動画編集の共有・レビューツールおすすめ6選！')
         ->assertSee('property="og:type" content="article"', false)
         ->assertSee('"@type": "Article"', false)
         ->assertSee('"@type": "BreadcrumbList"', false)
@@ -34,5 +34,5 @@ test('dynamic sitemap includes homepage, blog index, guide, and blog posts', fun
     expect($xml)->toContain(route('blog.index'));
     expect($xml)->toContain(route('instruction'));
     expect($xml)->toContain(route('blog.show', ['slug' => 'compare-video-review-tools']));
-    expect($xml)->toContain('<lastmod>2026-12-30</lastmod>');
+    expect($xml)->toContain('<lastmod>2026-12-31</lastmod>');
 });
