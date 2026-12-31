@@ -22,7 +22,7 @@ Googleドライブやギガファイル便で動画を送り、LINEやSlackで�
 | **Vimeo（レビュー機能）** | 有料プラン向け | ○ | ◎ | 一部連携 | ✕ なし | 企業・高画質配信重視 |
 | **Googleドライブ + チャット** | 無料〜（容量課金） | ◎ | ✕ 手入力 | なし | ✕ なし | 小規模・単発の共有 |
 | **Dropbox Replay** | 有料中心（無料枠あり） | ○ | ◎ | 一部連携 | ✕ なし | Dropbox利用チーム |
-| **VideoReviewSpace** | **現在・完全無料** | **◎ 国産** | **◎ 描画・解決管理あり** | **Premiere CSV / DaVinci EDL** | **◎ Gemini AI改善提案** | **YouTuber・フリーランス編集者** |
+| **VideoReviewSpace** | **現在・完全無料** | **◎ 国産** | **◎ 描画・修正管理あり** | **Premiere CSV / DaVinci EDL** | **◎ Gemini AI改善提案** | **YouTuber・フリーランス編集者** |
 
 ---
 
